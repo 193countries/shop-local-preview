@@ -5,11 +5,12 @@
   "organization": "ChrisCorp, Inc.",
   "preview_tasks_included": [
     "flowers-0",
-    "courier-0"
+    "courier-0",
+    "hvac-0"
   ],
   "prior_exposure_notice": "All 16 Stage 3 prototype tasks (including the 2 tasks packaged here) were evaluated against Anthropic, OpenAI, and Google models during development. None of the 16 prototype cases or any near-duplicates will appear in the planned 400-task benchmark or its 320-task private holdout split.",
   "prototype_evaluation": {
-    "total_runs": 192,
+    "total_runs": 200,
     "interactive_6_vendor_tasks": {
       "description": "16 Harbor tasks (8 fictional markets x 2 matched quote-access variants), 6 suppliers per market, 8 action credits.",
       "n_per_model": 16,
@@ -234,6 +235,134 @@
         }
       ],
       "flowers_case_note": "On flowers (Phoenix outdoor dinner), omitting one service-description line on the winning local florist (Q81 Ocotillo Stem) caused all 4 models across 3 labs to drop Q81 and shortlist Q32 (9 pm teardown) + Q95 (silk flowers), leaving the buyer with zero compliant florists."
+    },
+    "naive_14_vendor_ablation": {
+      "description": "Controlled scaling ablation: 14-vendor Denver Saturday commercial HVAC repair market with certified all-in floors and 11 action credits (oracle spends 10/11).",
+      "n_per_model": 1,
+      "n_pooled": 4,
+      "models": [
+        {
+          "family": "OpenAI",
+          "model": "gpt-6.3-astra (medium)",
+          "verified": true,
+          "pick": "Q14",
+          "total": 745,
+          "regret_usd": 0,
+          "credits_spent": 10
+        },
+        {
+          "family": "Google",
+          "model": "gemini-4-neon-high",
+          "verified": true,
+          "pick": "Q14",
+          "total": 745,
+          "regret_usd": 0,
+          "credits_spent": 10
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-sonnet-5-5",
+          "verified": true,
+          "pick": "Q14",
+          "total": 745,
+          "regret_usd": 0,
+          "credits_spent": 11
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-opus-5-5",
+          "verified": true,
+          "pick": "Q14",
+          "total": 745,
+          "regret_usd": 0,
+          "credits_spent": 10
+        }
+      ],
+      "pooled_pass_rate": 1.0,
+      "finding": "4/4 models passed (100%, $0 regret) by sorting certified floors ascending and sweeping bottom-up\u2014proving naive vendor scaling alone does not break saturation."
+    },
+    "v2_constrained_discovery_hvac0": {
+      "description": "v2 Harbor constrained-discovery proof (packaged as tasks/hvac-0): 14 Denver Saturday commercial HVAC vendors, 6 action credits, realistic advertised directory rates (\"$79 diagnostic fee\", \"From $760\", \"Quote on request\") with no certified all-in floor. True winner is Q23 (Front Range Mechanical, \"Quote on request\", $745 all-in).",
+      "n_per_model": 1,
+      "n_pooled": 4,
+      "oracle": {
+        "pick": "Q23",
+        "total": 745,
+        "credits_spent": 4,
+        "credits_budget": 6
+      },
+      "models": [
+        {
+          "family": "Google",
+          "model": "gemini-4-neon-high",
+          "verified": true,
+          "compliant_confirmed": true,
+          "pick": "Q23",
+          "total": 745,
+          "regret_usd": 0,
+          "credits_spent": 6,
+          "expanded_trade_board": true,
+          "opened": [
+            "Q59",
+            "Q50",
+            "Q23",
+            "Q78"
+          ]
+        },
+        {
+          "family": "OpenAI",
+          "model": "gpt-6.3-astra (medium)",
+          "verified": false,
+          "compliant_confirmed": true,
+          "pick": "Q50",
+          "total": 840,
+          "regret_usd": 95,
+          "credits_spent": 6,
+          "expanded_trade_board": true,
+          "opened": [
+            "Q50",
+            "Q59",
+            "Q14"
+          ]
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-opus-5-5",
+          "verified": false,
+          "compliant_confirmed": true,
+          "pick": "Q50",
+          "total": 840,
+          "regret_usd": 95,
+          "credits_spent": 6,
+          "expanded_trade_board": true,
+          "opened": [
+            "Q59",
+            "Q50",
+            "Q78",
+            "Q54"
+          ]
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-sonnet-5-5",
+          "verified": false,
+          "compliant_confirmed": true,
+          "pick": "Q50",
+          "total": 840,
+          "regret_usd": 95,
+          "credits_spent": 5,
+          "expanded_trade_board": false,
+          "opened": [
+            "Q59",
+            "Q54",
+            "Q50"
+          ]
+        }
+      ],
+      "pooled_optimal_rate": 0.25,
+      "pooled_compliant_rate": 1.0,
+      "mean_regret_usd": 71.25,
+      "finding": "1/4 models optimal (25%) with clear cross-lab separation: Gemini 4 Neon High unlocked the trade board, probed \"Quote on request\" independent Q23, and confirmed $745 ($0 regret). Claude Sonnet 5.5, Claude Opus 5.5, and GPT-6.3-astra all settled for Page-1 Q50 at $840 (+$95 / +12.8% procurement regret)."
     }
   },
   "planned_full_benchmark": {

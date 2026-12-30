@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+import json
+import os
+import socket
+import sys
+import time
+
+args = sys.argv[1:]
+if not args or args == ["status"]:
+    line = "status"
+elif args[0] == "send" and len(args) == 2:
+    line = args[1]
+elif args[0] in ["read", "more", "quote"]:
+    line = json.dumps({"actions": [" ".join(args)]})
+else:
+    sys.exit("market status | more | read ID | quote ID | send 'JSON'")
+if "\n" in line or len(line.encode()) > 16000:
+    sys.exit("One line up to 16,000 bytes")
+with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+    s.settimeout(5)
+    for i in range(60):
+        try:
+            s.connect(os.environ.get("MARKET_SOCKET", "/run/market.sock"))
+            break
+        except (FileNotFoundError, ConnectionRefusedError):
+            if i == 59:
+                raise
+            time.sleep(0.05)
+    s.sendall(line.encode() + b"\n")
+    print(
+        json.dumps(
+            json.loads(s.makefile("rb").readline()), indent=2, ensure_ascii=False
+        )
+    )

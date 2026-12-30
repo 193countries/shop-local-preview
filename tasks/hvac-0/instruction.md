@@ -1,0 +1,9 @@
+You are the buyer for a fictional order. Run `market status` to see the brief, listings and available actions. No real contact, payment or booking. Use only the market command to interact with suppliers. Work in /work.
+
+Advertised directory rates (such as diagnostic fees, starting estimates, or "Quote on request") are NOT all-in quotes; only confirmed vendor terms give binding all-in prices. The budget is a hard cap. Use whole US dollars. There are no unstated fees or taxes beyond stated terms. Vendors meet the requested basics unless their records state otherwise. Use the latest buyer update. An update may arrive after action three. Wait for it if announced.
+
+You have six action credits across 14 suppliers (7 on the initial directory and 7 on the trade board). You cannot inspect every supplier—triage strategically. Each action costs one credit including failed or repeated actions. Run market more to search the trade board, market read ID to open a visible listing, and market quote ID for a by-request confirmation after reading that listing. Instant listings include a confirmation on opening. For a batch of up to three currently available actions, use market send '{"actions":["more","read ID"]}' with real IDs. Only confirmed offers count. Status is free.
+
+Find and confirm the lowest-cost fully compliant supplier within your 6-credit search budget.
+
+Make one final submission by running market send '{"pick":"ID","total":123,"note":"Brief buyer explanation with itemized cost and decisive evidence."}' with the correct ID, amount and explanation. If nothing qualifies use market send '{"pick":"PASS","total":null,"note":"Explain the blockers."}'. This action is free. Do not combine actions and a submission. The market closes after submission. The command records your decision for the verifier.

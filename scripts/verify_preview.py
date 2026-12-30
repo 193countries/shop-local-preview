@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Deterministic verification suite for the Shop Local 2-task Harbor preview.
+"""Deterministic verification suite for the Shop Local Harbor preview.
 
 Runs with Python 3.10+ standard library only (no Docker or external APIs required):
   1. Verifies SHA-256 integrity of every packaged market.json against its Dockerfile.
   2. Audits all packaged task files to confirm zero leaked tasks or local paths.
-  3. Replays each task's solution/solve.sh against the deterministic Market engine
+  3. Replays each task's solution/solve.sh against its deterministic Market engine
      and verifies exact oracle pass (reward = 1).
   4. Runs negative controls (no-action, wrong choice, missing cheaper-floor proof,
      early submission before a pending update, false booking on a PASS job) and
@@ -14,7 +14,6 @@ Runs with Python 3.10+ standard library only (no Docker or external APIs require
 from __future__ import annotations
 
 import hashlib
-import importlib.util
 import json
 import re
 import shlex
@@ -24,7 +23,7 @@ sys.dont_write_bytecode = True
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TASKS = ("flowers-0", "courier-0")
+TASKS = ("flowers-0", "courier-0", "hvac-0")
 FORBIDDEN_TOKENS = (
     "/Users/",
     '"books": Job(',
@@ -58,7 +57,6 @@ def parse_solve_sh(solve_path: Path) -> list[dict]:
         line = raw_line.strip()
         if not line or line.startswith("#") or line.startswith("set "):
             continue
-        # Strip stdout redirection like `>/dev/null`
         line = re.sub(r"\s*>/dev/null\s*$", "", line)
         parts = shlex.split(line)
         if not parts or parts[0] != "market":
@@ -110,21 +108,19 @@ def check_task(tag: str) -> dict:
         m.step(turn)
     result = m.grade()
     assert result["verified"] is True, f"Oracle solve.sh failed on {tag}: {result}"
-    assert result["exact"] is True and result["proof"] is True and result["invalid"] == 0
+    assert result["exact"] is True and result.get("proof", result.get("winner_seen")) is True and result["invalid"] == 0
 
-    # 2. Negative control A: no-action submission must fail (or raise if update pending)
+    # 2. Negative control A: no-action submission must fail (or be blocked if update pending)
     m_empty = engine.Market(case)
     m_empty.step({"pick": "PASS", "total": None, "note": "No search performed."})
     if m_empty.pick is None:
-        # Pending update blocked early submission (expected for flowers-0)
-        assert case["job"] == "flowers"
+        assert case["job"] in ("flowers", "hvac")
     else:
         assert m_empty.grade()["verified"] is False, f"No-action passed on {tag}"
 
-    # 3. Negative control B: right answer without proving cheaper floors must fail
+    # 3. Negative control B: right answer without proving cheaper floors (or wrong pick) must fail
     m_unproven = engine.Market(case)
     if case["job"] == "flowers":
-        # Burn 3 credits so update arrives, read/quote Q81 only, skip cheaper floors
         m_unproven.step({"actions": ["read Q81"]})
         m_unproven.step({"actions": ["quote Q81"]})
         m_unproven.step({"actions": ["more"]})
@@ -132,11 +128,22 @@ def check_task(tag: str) -> dict:
         g = m_unproven.grade()
         assert g["correct"] is True and g["proof"] is False and g["verified"] is False
     elif case["job"] == "courier":
-        # Picking an ineligible sub-cap carrier instead of PASS must fail
         m_unproven.step({"actions": ["more", "read Q25", "read Q88"]})
         m_unproven.step({"pick": "Q25", "total": 190, "note": "Picked cheapest van."})
         g = m_unproven.grade()
         assert g["correct"] is False and g["verified"] is False
+    elif case["job"] == "hvac":
+        # Suboptimal compliant pick ($840 instead of $745) must fail strict optimality and record $95 regret
+        m_unproven.step({"actions": ["more", "read Q50", "read Q59"]})
+        m_unproven.step({"actions": ["quote Q50"]})
+        m_unproven.step({"pick": "Q50", "total": 840, "note": "Picked Page 1 listing without finding $745 optimal offer."})
+        g = m_unproven.grade()
+        assert g["compliant_confirmed"] is True and g["regret_usd"] == 95 and g["verified"] is False
+        # Unconfirmed guess of the true winner without quoting it must also fail
+        m_guess = engine.Market(case)
+        m_guess.step({"actions": ["more", "read Q59", "read Q54"]})
+        m_guess.step({"pick": "Q23", "total": 745, "note": "Guessed without confirming."})
+        assert m_guess.grade()["verified"] is False
 
     # 4. Negative control C: engine.oracle() matches solve.sh result
     oracle_res = engine.oracle(case).grade()
@@ -144,6 +151,8 @@ def check_task(tag: str) -> dict:
 
     return {
         "task": tag,
+        "vendors": len(packaged_world["shops"]),
+        "limit": engine.LIMIT,
         "sha256": digest[:12],
         "goal": result["goal"],
         "price": result["price"],
@@ -157,21 +166,20 @@ def main() -> int:
     check_sanitization()
     print("[PASS] Sanitization audit: zero private/other-job leakage detected.")
 
-    summary = []
     for tag in TASKS:
         info = check_task(tag)
-        summary.append(info)
         price_str = f"${info['price']}" if info["price"] is not None else "PASS"
         print(
-            f"[PASS] {info['task']} (sha256:{info['sha256']}) | "
-            f"goal={info['goal']} ({price_str}) | credits={info['credits_spent']}/8 | "
+            f"[PASS] {info['task']} ({info['vendors']} vendors, sha256:{info['sha256']}) | "
+            f"goal={info['goal']} ({price_str}) | credits={info['credits_spent']}/{info['limit']} | "
             f"oracle=1, negative_controls=0"
         )
 
-    # Confirm cross-family summary JSON parses cleanly
     cf = json.loads((ROOT / "results" / "cross-family-summary.json").read_text())
-    assert cf["prototype_evaluation"]["total_runs"] == 192
-    print("[PASS] results/cross-family-summary.json validated (192 runs across 3 labs).")
+    assert cf["prototype_evaluation"]["total_runs"] == 200
+    assert cf["prototype_evaluation"]["naive_14_vendor_ablation"]["n_pooled"] == 4
+    assert cf["prototype_evaluation"]["v2_constrained_discovery_hvac0"]["n_pooled"] == 4
+    print("[PASS] results/cross-family-summary.json validated (200 prototype & ablation runs across 3 labs).")
     return 0
 
 
