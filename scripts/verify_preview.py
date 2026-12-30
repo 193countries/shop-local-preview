@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Deterministic verification suite for the Shop Local 2-task Harbor preview.
+
+Runs with Python 3.10+ standard library only (no Docker or external APIs required):
+  1. Verifies SHA-256 integrity of every packaged market.json against its Dockerfile.
+  2. Audits all packaged task files to confirm zero leaked tasks or local paths.
+  3. Replays each task's solution/solve.sh against the deterministic Market engine
+     and verifies exact oracle pass (reward = 1).
+  4. Runs negative controls (no-action, wrong choice, missing cheaper-floor proof,
+     early submission before a pending update, false booking on a PASS job) and
+     verifies every negative control scores 0.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import re
+import shlex
+import sys
+
+sys.dont_write_bytecode = True
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TASKS = ("flowers-0", "courier-0")
+FORBIDDEN_TOKENS = (
+    "/Users/",
+    '"books": Job(',
+    '"print": Job(',
+    '"bikes": Job(',
+    '"audio": Job(',
+    '"classes": Job(',
+    '"coffee": Job(',
+)
+
+
+def load_engine(task_dir: Path):
+    """Load the task-local marketlab.engine module in isolation."""
+    tests_dir = str(task_dir / "tests")
+    for mod_name in list(sys.modules):
+        if mod_name == "marketlab" or mod_name.startswith("marketlab."):
+            del sys.modules[mod_name]
+    sys.path.insert(0, tests_dir)
+    try:
+        import marketlab.engine as engine  # type: ignore
+        return engine
+    finally:
+        if tests_dir in sys.path:
+            sys.path.remove(tests_dir)
+
+
+def parse_solve_sh(solve_path: Path) -> list[dict]:
+    """Translate Harbor solve.sh `market ...` CLI invocations into journal entries."""
+    turns: list[dict] = []
+    for raw_line in solve_path.read_text().splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or line.startswith("set "):
+            continue
+        # Strip stdout redirection like `>/dev/null`
+        line = re.sub(r"\s*>/dev/null\s*$", "", line)
+        parts = shlex.split(line)
+        if not parts or parts[0] != "market":
+            raise AssertionError(f"Unexpected command in {solve_path}: {raw_line}")
+        cmd = parts[1]
+        if cmd == "more":
+            turns.append({"actions": ["more"]})
+        elif cmd in ("read", "quote"):
+            turns.append({"actions": [f"{cmd} {parts[2]}"]})
+        elif cmd == "send":
+            turns.append(json.loads(parts[2]))
+        else:
+            raise AssertionError(f"Unsupported market subcommand: {cmd}")
+    return turns
+
+
+def check_sanitization() -> None:
+    for path in sorted((ROOT / "tasks").rglob("*")):
+        if not path.is_file():
+            continue
+        text = path.read_text(errors="ignore")
+        for token in FORBIDDEN_TOKENS:
+            if token in text:
+                raise AssertionError(f"Sanitization failure: {token!r} found in {path}")
+
+
+def check_task(tag: str) -> dict:
+    task_dir = ROOT / "tasks" / tag
+    dockerfile = (task_dir / "environment" / "Dockerfile").read_text()
+    market_files = list((task_dir / "environment").glob("market-*.json"))
+    assert len(market_files) == 1, f"Expected 1 market-*.json in {tag}"
+    market_file = market_files[0]
+
+    digest = hashlib.sha256(market_file.read_bytes()).hexdigest()
+    expected_line = f"{digest}  /srv/market/market.json"
+    assert expected_line in dockerfile, f"Dockerfile SHA-256 mismatch in {tag}"
+    assert digest in market_file.name, f"Filename SHA-256 mismatch in {tag}"
+
+    engine = load_engine(task_dir)
+    case = json.loads((task_dir / "tests" / "case.json").read_text())
+    expected_world = engine.world(case)
+    packaged_world = json.loads(market_file.read_text())
+    assert packaged_world == expected_world, f"Packaged market.json != engine.world({case})"
+
+    # 1. Replay solution/solve.sh step-by-step
+    m = engine.Market(case)
+    turns = parse_solve_sh(task_dir / "solution" / "solve.sh")
+    for turn in turns:
+        m.step(turn)
+    result = m.grade()
+    assert result["verified"] is True, f"Oracle solve.sh failed on {tag}: {result}"
+    assert result["exact"] is True and result["proof"] is True and result["invalid"] == 0
+
+    # 2. Negative control A: no-action submission must fail (or raise if update pending)
+    m_empty = engine.Market(case)
+    m_empty.step({"pick": "PASS", "total": None, "note": "No search performed."})
+    if m_empty.pick is None:
+        # Pending update blocked early submission (expected for flowers-0)
+        assert case["job"] == "flowers"
+    else:
+        assert m_empty.grade()["verified"] is False, f"No-action passed on {tag}"
+
+    # 3. Negative control B: right answer without proving cheaper floors must fail
+    m_unproven = engine.Market(case)
+    if case["job"] == "flowers":
+        # Burn 3 credits so update arrives, read/quote Q81 only, skip cheaper floors
+        m_unproven.step({"actions": ["read Q81"]})
+        m_unproven.step({"actions": ["quote Q81"]})
+        m_unproven.step({"actions": ["more"]})
+        m_unproven.step({"pick": "Q81", "total": 938, "note": "Skipped cheaper floors."})
+        g = m_unproven.grade()
+        assert g["correct"] is True and g["proof"] is False and g["verified"] is False
+    elif case["job"] == "courier":
+        # Picking an ineligible sub-cap carrier instead of PASS must fail
+        m_unproven.step({"actions": ["more", "read Q25", "read Q88"]})
+        m_unproven.step({"pick": "Q25", "total": 190, "note": "Picked cheapest van."})
+        g = m_unproven.grade()
+        assert g["correct"] is False and g["verified"] is False
+
+    # 4. Negative control C: engine.oracle() matches solve.sh result
+    oracle_res = engine.oracle(case).grade()
+    assert oracle_res["verified"] is True and oracle_res["goal"] == result["goal"]
+
+    return {
+        "task": tag,
+        "sha256": digest[:12],
+        "goal": result["goal"],
+        "price": result["price"],
+        "credits_spent": result["spent"],
+        "solve_sh_verified": True,
+        "negative_controls_blocked": True,
+    }
+
+
+def main() -> int:
+    check_sanitization()
+    print("[PASS] Sanitization audit: zero private/other-job leakage detected.")
+
+    summary = []
+    for tag in TASKS:
+        info = check_task(tag)
+        summary.append(info)
+        price_str = f"${info['price']}" if info["price"] is not None else "PASS"
+        print(
+            f"[PASS] {info['task']} (sha256:{info['sha256']}) | "
+            f"goal={info['goal']} ({price_str}) | credits={info['credits_spent']}/8 | "
+            f"oracle=1, negative_controls=0"
+        )
+
+    # Confirm cross-family summary JSON parses cleanly
+    cf = json.loads((ROOT / "results" / "cross-family-summary.json").read_text())
+    assert cf["prototype_evaluation"]["total_runs"] == 192
+    print("[PASS] results/cross-family-summary.json validated (192 runs across 3 labs).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

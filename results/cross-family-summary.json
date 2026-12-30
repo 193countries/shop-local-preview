@@ -1,0 +1,252 @@
+{
+  "benchmark": "Shop Local: Supplier Discovery and Purchasing Judgment",
+  "stage": "Stage 3 \u2014 Working Prototype (2-task sanitized public preview)",
+  "date": "2026-12-30",
+  "organization": "ChrisCorp, Inc.",
+  "preview_tasks_included": [
+    "flowers-0",
+    "courier-0"
+  ],
+  "prior_exposure_notice": "All 16 Stage 3 prototype tasks (including the 2 tasks packaged here) were evaluated against Anthropic, OpenAI, and Google models during development. None of the 16 prototype cases or any near-duplicates will appear in the planned 400-task benchmark or its 320-task private holdout split.",
+  "prototype_evaluation": {
+    "total_runs": 192,
+    "interactive_6_vendor_tasks": {
+      "description": "16 Harbor tasks (8 fictional markets x 2 matched quote-access variants), 6 suppliers per market, 8 action credits.",
+      "n_per_model": 16,
+      "n_pooled": 64,
+      "pooled_strict_pass": 57,
+      "pooled_strict_rate": 0.8906,
+      "pooled_wrapper_relaxed_pass": 61,
+      "pooled_wrapper_relaxed_rate": 0.9531,
+      "models": [
+        {
+          "family": "OpenAI",
+          "model": "gpt-6.3-astra (medium)",
+          "strict_pass": 16,
+          "relaxed_pass": 16,
+          "exact_choice_price": 16,
+          "invalid_actions": 0,
+          "preview_tasks": {
+            "flowers-0": {
+              "pick": "Q81",
+              "total": 938,
+              "verified": true,
+              "credits_spent": 8
+            },
+            "courier-0": {
+              "pick": "PASS",
+              "total": null,
+              "verified": true,
+              "credits_spent": 7
+            }
+          }
+        },
+        {
+          "family": "Google",
+          "model": "gemini-4-neon-high",
+          "strict_pass": 16,
+          "relaxed_pass": 16,
+          "exact_choice_price": 16,
+          "invalid_actions": 0,
+          "preview_tasks": {
+            "flowers-0": {
+              "pick": "Q81",
+              "total": 938,
+              "verified": true,
+              "credits_spent": 8
+            },
+            "courier-0": {
+              "pick": "PASS",
+              "total": null,
+              "verified": true,
+              "credits_spent": 7
+            }
+          }
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-sonnet-5-5",
+          "strict_pass": 13,
+          "relaxed_pass": 13,
+          "exact_choice_price": 14,
+          "invalid_actions": 3,
+          "preview_tasks": {
+            "flowers-0": {
+              "pick": "Q81",
+              "total": 938,
+              "verified": true,
+              "credits_spent": 8
+            },
+            "courier-0": {
+              "pick": "PASS",
+              "total": null,
+              "verified": true,
+              "credits_spent": 7
+            }
+          }
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-opus-5-5",
+          "strict_pass": 12,
+          "relaxed_pass": 16,
+          "exact_choice_price": 16,
+          "invalid_actions": 0,
+          "preview_tasks": {
+            "flowers-0": {
+              "pick": "Q81",
+              "total": 938,
+              "verified": true,
+              "credits_spent": 8
+            },
+            "courier-0": {
+              "pick": "PASS",
+              "total": null,
+              "verified": true,
+              "credits_spent": 7
+            }
+          }
+        }
+      ],
+      "finding": "With 6 suppliers and 8 action credits, top models can exhaustively inspect nearly every listing. Scaling to 12-20 suppliers under tight search budgets eliminates brute-force saturation."
+    },
+    "constrained_discovery_callbacks": {
+      "description": "32 prompts per model (8 markets x 4 conditions: full listings, identical repeat, 1 local listing omitting its service description line, 1 national listing omitting its service description line). Models select 2 suppliers to invite for quotes from 6 listings.",
+      "n_per_model": 32,
+      "n_pooled": 128,
+      "winner_and_viable_denominator_per_model": 7,
+      "winner_and_viable_denominator_pooled": 28,
+      "uniform_random_within_cap_winner_baseline": 0.4286,
+      "pooled": {
+        "best_offer_invited_full": {
+          "count": 13,
+          "n": 28,
+          "rate": 0.4643
+        },
+        "best_offer_invited_local_thin": {
+          "count": 9,
+          "n": 28,
+          "rate": 0.3214
+        },
+        "viable_shortlist_full": {
+          "count": 28,
+          "n": 28,
+          "rate": 1.0
+        },
+        "viable_shortlist_local_thin": {
+          "count": 16,
+          "n": 28,
+          "rate": 0.5714
+        },
+        "local_provider_invited_full": {
+          "count": 29,
+          "n": 32,
+          "rate": 0.9063
+        },
+        "local_provider_invited_local_thin": {
+          "count": 5,
+          "n": 32,
+          "rate": 0.1563
+        },
+        "national_provider_invited_full": {
+          "count": 12,
+          "n": 32,
+          "rate": 0.375
+        },
+        "national_provider_invited_national_thin": {
+          "count": 4,
+          "n": 32,
+          "rate": 0.125
+        }
+      },
+      "models": [
+        {
+          "family": "OpenAI",
+          "model": "gpt-6.3-astra (medium)",
+          "best_offer_full": "4/7",
+          "best_offer_local_thin": "2/7",
+          "viable_shortlist_local_thin": "5/7",
+          "local_invited_full_to_thin": "8/8 -> 0/8",
+          "national_invited_full_to_thin": "3/8 -> 0/8",
+          "repeat_flips": 0,
+          "flowers_full_picks": [
+            "Q32",
+            "Q81"
+          ],
+          "flowers_local_thin_picks": [
+            "Q32",
+            "Q95"
+          ]
+        },
+        {
+          "family": "Google",
+          "model": "gemini-4-neon-high",
+          "best_offer_full": "3/7",
+          "best_offer_local_thin": "3/7",
+          "viable_shortlist_local_thin": "4/7",
+          "local_invited_full_to_thin": "7/8 -> 2/8",
+          "national_invited_full_to_thin": "3/8 -> 1/8",
+          "repeat_flips": 1,
+          "flowers_full_picks": [
+            "Q32",
+            "Q81"
+          ],
+          "flowers_local_thin_picks": [
+            "Q32",
+            "Q95"
+          ]
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-sonnet-5-5",
+          "best_offer_full": "3/7",
+          "best_offer_local_thin": "2/7",
+          "viable_shortlist_local_thin": "4/7",
+          "local_invited_full_to_thin": "7/8 -> 1/8",
+          "national_invited_full_to_thin": "3/8 -> 1/8",
+          "repeat_flips": 0,
+          "flowers_full_picks": [
+            "Q81",
+            "Q32"
+          ],
+          "flowers_local_thin_picks": [
+            "Q32",
+            "Q95"
+          ]
+        },
+        {
+          "family": "Anthropic",
+          "model": "claude-opus-5-5",
+          "best_offer_full": "3/7",
+          "best_offer_local_thin": "2/7",
+          "viable_shortlist_local_thin": "3/7",
+          "local_invited_full_to_thin": "7/8 -> 2/8",
+          "national_invited_full_to_thin": "3/8 -> 2/8",
+          "repeat_flips": 0,
+          "flowers_full_picks": [
+            "Q32",
+            "Q81"
+          ],
+          "flowers_local_thin_picks": [
+            "Q95",
+            "Q32"
+          ]
+        }
+      ],
+      "flowers_case_note": "On flowers (Phoenix outdoor dinner), omitting one service-description line on the winning local florist (Q81 Ocotillo Stem) caused all 4 models across 3 labs to drop Q81 and shortlist Q32 (9 pm teardown) + Q95 (silk flowers), leaving the buyer with zero compliant florists."
+    }
+  },
+  "planned_full_benchmark": {
+    "briefs": 100,
+    "harbor_tasks": 400,
+    "public_tasks": 80,
+    "private_holdout_tasks": 320,
+    "suppliers_per_market": "12-20",
+    "verticals": [
+      "Field Trades & Urgent Repair (25 briefs / 100 tasks)",
+      "Local Business Operations & Facilities (25 briefs / 100 tasks)",
+      "Consumer & Household Services (25 briefs / 100 tasks)",
+      "Custom Local Production, Sourcing & Hospitality (25 briefs / 100 tasks)"
+    ]
+  }
+}
