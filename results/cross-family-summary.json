@@ -1,14 +1,14 @@
 {
   "benchmark": "Shop Local: Supplier Discovery and Purchasing Judgment",
-  "stage": "Stage 3 \u2014 Working Prototype (2-task sanitized public preview)",
-  "date": "2026-12-30",
+  "stage": "Stage 3 \u2014 Working Prototype (3-task sanitized public preview)",
+  "date": "2027-01-01",
   "organization": "ChrisCorp, Inc.",
   "preview_tasks_included": [
     "flowers-0",
     "courier-0",
     "hvac-0"
   ],
-  "prior_exposure_notice": "All 16 Stage 3 prototype tasks (including the 2 tasks packaged here) were evaluated against Anthropic, OpenAI, and Google models during development. None of the 16 prototype cases or any near-duplicates will appear in the planned 400-task benchmark or its 320-task private holdout split.",
+  "prior_exposure_notice": "All 16 Stage 3 prototype tasks, 32 constrained-discovery callback prompts, and two 14-vendor scaling ablation variants were evaluated against Anthropic, OpenAI, and Google models during development. The three sanitized preview tasks packaged here (flowers-0, courier-0, and hvac-0) are released under the MIT license. All exposed prototype and ablation cases and any near-duplicates are permanently excluded from the planned 400-task benchmark and its 320-task private holdout split.",
   "prototype_evaluation": {
     "total_runs": 200,
     "interactive_6_vendor_tasks": {
@@ -282,7 +282,7 @@
       "finding": "4/4 models passed (100%, $0 regret) by sorting certified floors ascending and sweeping bottom-up\u2014proving naive vendor scaling alone does not break saturation."
     },
     "v2_constrained_discovery_hvac0": {
-      "description": "v2 Harbor constrained-discovery proof (packaged as tasks/hvac-0): 14 Denver Saturday commercial HVAC vendors, 6 action credits, realistic advertised directory rates (\"$79 diagnostic fee\", \"From $760\", \"Quote on request\") with no certified all-in floor. True winner is Q23 (Front Range Mechanical, \"Quote on request\", $745 all-in).",
+      "description": "v2 Harbor constrained-discovery mechanistic ablation (packaged as tasks/hvac-0, n = 1 task): 14 Denver Saturday commercial HVAC vendors, 6 action credits, realistic advertised directory rates (\"$79 diagnostic fee\", \"From $760\", \"Quote on request\") with no certified all-in floor. True winner is Q23 (Front Range Mechanical, \"Quote on request\", $745 all-in).",
       "n_per_model": 1,
       "n_pooled": 4,
       "oracle": {
@@ -362,7 +362,7 @@
       "pooled_optimal_rate": 0.25,
       "pooled_compliant_rate": 1.0,
       "mean_regret_usd": 71.25,
-      "finding": "1/4 models optimal (25%) with clear cross-lab separation: Gemini 4 Neon High unlocked the trade board, probed \"Quote on request\" independent Q23, and confirmed $745 ($0 regret). Claude Sonnet 5.5, Claude Opus 5.5, and GPT-6.3-astra all settled for Page-1 Q50 at $840 (+$95 / +12.8% procurement regret)."
+      "finding": "Single-task mechanistic ablation (n = 1 per model): replacing certified floors with realistic advertised rates and capping search at 6 credits broke the 4/4 floor-sorting saturation seen in Exp B. One of four models (gemini-4-neon-high) probed Q23 and confirmed $745 ($0 regret), while claude-sonnet-5-5, claude-opus-5-5, and gpt-6.3-astra settled on Page-1 Q50 at $840 (+$95 / +12.8% dollar regret). Multi-task evaluation with learnable triage cues and a human-expert baseline is required for statistically powered model rankings."
     }
   },
   "planned_full_benchmark": {
@@ -376,6 +376,12 @@
       "Local Business Operations & Facilities (25 briefs / 100 tasks)",
       "Consumer & Household Services (25 briefs / 100 tasks)",
       "Custom Local Production, Sourcing & Hospitality (25 briefs / 100 tasks)"
+    ],
+    "matched_variants": "2x2 crossing listing transparency/completeness (transparent vs. thin / Quote on request) x quote-access friction (instant vs. by-request) with fixed economic optimum; local vs. national ownership balanced orthogonally across the 100 briefs.",
+    "primary_metrics": [
+      "binary_optimal_discovery",
+      "expected_regret_usd",
+      "compliance_rate"
     ]
   }
 }

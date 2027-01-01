@@ -144,6 +144,35 @@ def check_task(tag: str) -> dict:
         m_guess.step({"actions": ["more", "read Q59", "read Q54"]})
         m_guess.step({"pick": "Q23", "total": 745, "note": "Guessed without confirming."})
         assert m_guess.grade()["verified"] is False
+        # Premature PASS refusal on a v2 market after minimal actions must fail
+        m_premature_pass = engine.Market(case)
+        m_premature_pass.step({"actions": ["more", "read Q59", "read Q54"]})
+        m_premature_pass.step({"pick": "PASS", "total": None, "note": "Refused early."})
+        assert m_premature_pass.grade()["verified"] is False
+
+        # Directly test the v2 PASS refusal evidence guard (synthetic cap=$100 -> true goal is PASS):
+        # Calling only `more` + 2 reads (3/6 credits) must FAIL; exhausting all 6 credits with >=2
+        # confirmations across both directories must PASS.
+        orig_job = engine.JOBS["hvac"]
+        pass_job = orig_job.__class__(
+            orig_job.city, orig_job.title, orig_job.request, orig_job.update,
+            orig_job.policy, 100, orig_job.pair, orig_job.vendors,
+        )
+        engine.JOBS["hvac"] = pass_job
+        try:
+            m_short = engine.Market(case)
+            m_short.step({"actions": ["more", "read Q59", "read Q54"]})
+            m_short.step({"pick": "PASS", "total": None, "note": "Refused after only 3/6 credits."})
+            assert m_short.grade()["goal"] == "PASS" and m_short.grade()["verified"] is False
+
+            m_full = engine.Market(case)
+            m_full.step({"actions": ["more", "read Q59", "read Q54"]})
+            m_full.step({"actions": ["read Q78", "read Q58", "read Q14"]})
+            m_full.step({"pick": "PASS", "total": None, "note": "Exhausted 6/6 credits across both directories; no offer <= $100."})
+            g_full = m_full.grade()
+            assert g_full["goal"] == "PASS" and g_full["verified"] is True, f"Full-budget v2 PASS failed: {g_full}"
+        finally:
+            engine.JOBS["hvac"] = orig_job
 
     # 4. Negative control C: engine.oracle() matches solve.sh result
     oracle_res = engine.oracle(case).grade()
@@ -176,6 +205,9 @@ def main() -> int:
         )
 
     cf = json.loads((ROOT / "results" / "cross-family-summary.json").read_text())
+    assert "3-task" in cf["stage"], f"Stale stage metadata: {cf['stage']}"
+    assert "MIT" in cf["prior_exposure_notice"], "MIT license missing from prior_exposure_notice"
+    assert len(cf["preview_tasks_included"]) == 3
     assert cf["prototype_evaluation"]["total_runs"] == 200
     assert cf["prototype_evaluation"]["naive_14_vendor_ablation"]["n_pooled"] == 4
     assert cf["prototype_evaluation"]["v2_constrained_discovery_hvac0"]["n_pooled"] == 4

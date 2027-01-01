@@ -204,9 +204,22 @@ class Market:
             and type(price) is type(quoted)
             and quoted == price
         )
-        evidenced = goal in self.confirmed if goal != "PASS" else self.more
+        no_invalid = not any(type(a) is list for a in self.log)
+        if goal != "PASS":
+            evidenced = goal in self.confirmed
+        else:
+            # Under constrained v2 budgets, a valid PASS refusal requires searching both
+            # directories, exhausting the action budget without invalid turns, and
+            # confirming at least two candidate records before declining.
+            evidenced = bool(
+                self.more
+                and len(self.log) == LIMIT
+                and no_invalid
+                and len(self.confirmed) >= 2
+            )
         # Strict optimal discovery under budget: expanded trade board, confirmed optimal
-        # supplier, exact all-in price, non-empty explanation, and obeyed update timing.
+        # supplier (or full-budget refusal evidence for PASS), exact all-in price,
+        # non-empty explanation, and obeyed update timing.
         hit = bool(exact and evidenced and self.more and has_note)
         return dict(
             goal=goal,

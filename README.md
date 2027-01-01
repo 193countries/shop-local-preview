@@ -6,7 +6,7 @@ A deterministic, containerized benchmark for evaluating whether AI purchasing ag
 
 This repository contains **three sanitized preview tasks** packaged in the [Harbor](https://harborframework.com/) v1.4 container format—two 6-vendor Stage 3 tasks (`flowers-0`, `courier-0`) plus one **14-vendor v2 constrained-discovery task (`hvac-0`)**—along with a plain-English walkthrough ([`examples/flowers-0-walkthrough.md`](examples/flowers-0-walkthrough.md)), a zero-dependency local verification suite, and our 3-family cross-model evaluation summary (Anthropic, OpenAI, and Google; **200 runs**).
 
-> **Prior-exposure & holdout notice:** The three tasks packaged here come from our development prototype and v2 ablation suite, which were evaluated against Anthropic, OpenAI, and Google models during development. All prototype and ablation cases and any near-duplicates are permanently excluded from the planned 400-task benchmark (80 public / 320 private Kaggle-hosted holdout).
+> **License, prior-exposure & holdout notice:** This three-task preview (`flowers-0`, `courier-0`, `hvac-0`) and preview harness are released under the [MIT License](LICENSE). All 16 Stage 3 prototype tasks, 32 constrained-discovery prompts, and two 14-vendor ablation variants were evaluated against Anthropic, OpenAI, and Google models during development. All exposed prototype and ablation cases and any near-duplicates are permanently excluded from the planned 400-task benchmark (80 public / 320 private Kaggle-hosted holdout).
 
 ---
 
@@ -32,7 +32,7 @@ During benchmark design, we tested whether merely adding more suppliers eliminat
 | :--- | :---: | :--- | :---: | :--- |
 | **v1 Prototype (`flowers-0`, `courier-0` + 14 dev tasks)** (`n = 64`) | 6 / 8 | Certified all-in floor | **89.1% strict** (95.3% relaxed) | `gpt-6.3-astra`: 16/16 · `gemini-4-neon-high`: 16/16 · `claude-sonnet-5-5`: 13/16 · `claude-opus-5-5`: 12/16 strict (16/16 relaxed) |
 | **Exp B: Naive 14-Vendor Scaling** (`n = 4`) | 14 / 11 | Certified all-in floor | **4 / 4 (100%)** | **All 4 models passed (`$745`, `$0` regret)** by sorting certified floors ascending and sweeping bottom-up—proving larger vendor pools alone stay saturated |
-| **Exp C: v2 Constrained Discovery (`tasks/hvac-0`)** (`n = 4`) | **14 / 6** | **Realistic advertised rates** (`"$79 diagnostic"`, `"From $760"`, `"Quote on request"`) | **1 / 4 (25%)** | **Real cross-lab spread** (see table below): only 1 of 4 models found `$745`; 3 of 4 overpaid `$840` (`+$95` / `+12.8%` regret) |
+| **Exp C: v2 Constrained Discovery (`tasks/hvac-0`)** (`n = 1` task, 4 runs) | **14 / 6** | **Realistic advertised rates** (`"$79 diagnostic"`, `"From $760"`, `"Quote on request"`) | **1 / 4 (25%)** | **Breaks floor-sorting saturation** (single-task ablation; see table below): 3 of 4 models settled on Page-1 `$840` (`+$95` / `+12.8%` regret) |
 
 ### 2. Per-Model Results on v2 Constrained Discovery (`tasks/hvac-0`)
 
@@ -44,6 +44,8 @@ With 14 Denver HVAC suppliers, 6 action credits, and realistic advertised rates 
 | `gpt-6.3-astra` (medium) | OpenAI | Fail (`0`) | `Q50` — $840 | **+$95 (+12.8%)** | 6 / 6 | Yes | Unlocked trade board, inspected `Q14`, skipped `"Quote on request"` `Q23`, settled on Page-1 `Q50` |
 | `claude-opus-5-5` | Anthropic | Fail (`0`) | `Q50` — $840 | **+$95 (+12.8%)** | 6 / 6 | Yes | Unlocked trade board, checked `Q78` & `Q54`, skipped `"Quote on request"` `Q23`, settled on Page-1 `Q50` |
 | `claude-sonnet-5-5` | Anthropic | Fail (`0`) | `Q50` — $840 | **+$95 (+12.8%)** | 5 / 6 | **No** | Never unlocked the trade board; settled on Page-1 `Q50` |
+
+*Methodological note: `hvac-0` is a single-task mechanistic ablation (`n = 1` per model) designed to verify what breaks brute-force floor sorting—not a statistically powered ranking between labs. In the funded 400-task benchmark, directory cards incorporate learnable commercial triage cues and models are evaluated across 320 private tasks using expected dollar regret (`regret_usd`), compliance rate, and binary optimal discovery calibrated against a human-expert baseline.*
 
 ### 3. Constrained Shortlist Discovery Across 8 Markets (`n = 128`)
 
