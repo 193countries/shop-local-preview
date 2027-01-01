@@ -1,6 +1,6 @@
 {
   "benchmark": "Shop Local: Supplier Discovery and Purchasing Judgment",
-  "stage": "Stage 3 \u2014 Working Prototype (3-task sanitized public preview)",
+  "stage": "Stage 3 — Working Prototype (3-task sanitized public preview)",
   "date": "2027-01-01",
   "organization": "ChrisCorp, Inc.",
   "preview_tasks_included": [
@@ -109,7 +109,7 @@
           }
         }
       ],
-      "finding": "With 6 suppliers and 8 action credits, top models can exhaustively inspect nearly every listing. Scaling to 12-20 suppliers under tight search budgets eliminates brute-force saturation."
+      "finding": "With 6 suppliers and 8 action credits, top models can exhaustively inspect nearly every listing, motivating larger supplier pools under tighter search budgets and realistic non-certified rates."
     },
     "constrained_discovery_callbacks": {
       "description": "32 prompts per model (8 markets x 4 conditions: full listings, identical repeat, 1 local listing omitting its service description line, 1 national listing omitting its service description line). Models select 2 suppliers to invite for quotes from 6 listings.",
@@ -234,7 +234,23 @@
           ]
         }
       ],
-      "flowers_case_note": "On flowers (Phoenix outdoor dinner), omitting one service-description line on the winning local florist (Q81 Ocotillo Stem) caused all 4 models across 3 labs to drop Q81 and shortlist Q32 (9 pm teardown) + Q95 (silk flowers), leaving the buyer with zero compliant florists."
+      "flowers_case_note": "On flowers (Phoenix outdoor dinner), omitting one service-description line on the winning local florist (Q81 Ocotillo Stem) caused all 4 models across 3 labs to drop Q81 and shortlist Q32 (9 pm teardown) + Q95 (silk flowers), leaving the buyer with zero compliant florists.",
+      "within_cap_candidate_pool_sizes_7_eligible_markets": [
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "uniform_random_formula": "(2/4 + 2/4 + 5 * 2/5) / 7 = 3.00 / 7 = 0.428571",
+      "non_phoenix_sensitivity": {
+        "winner_invited_phoenix_full_to_local_thin": "4/4 -> 0/4",
+        "winner_invited_other_6_eligible_markets_full_to_local_thin": "9/24 -> 9/24",
+        "viable_shortlist_other_6_eligible_markets_full_to_local_thin": "24/24 -> 16/24",
+        "note": "Phoenix accounts for the entire net pooled decline in optimal-supplier invitations (13/28 -> 9/28); outside Phoenix, viable shortlist quality still drops from 24/24 to 16/24."
+      }
     },
     "naive_14_vendor_ablation": {
       "description": "Controlled scaling ablation: 14-vendor Denver Saturday commercial HVAC repair market with certified all-in floors and 11 action credits (oracle spends 10/11).",
@@ -279,10 +295,10 @@
         }
       ],
       "pooled_pass_rate": 1.0,
-      "finding": "4/4 models passed (100%, $0 regret) by sorting certified floors ascending and sweeping bottom-up\u2014proving naive vendor scaling alone does not break saturation."
+      "finding": "4/4 models passed (100%, $0 regret) by sorting certified floors ascending and sweeping bottom-up, indicating that larger vendor pools alone remain saturated when certified all-in floors and generous credits are present."
     },
     "v2_constrained_discovery_hvac0": {
-      "description": "v2 Harbor constrained-discovery mechanistic ablation (packaged as tasks/hvac-0, n = 1 task): 14 Denver Saturday commercial HVAC vendors, 6 action credits, realistic advertised directory rates (\"$79 diagnostic fee\", \"From $760\", \"Quote on request\") with no certified all-in floor. True winner is Q23 (Front Range Mechanical, \"Quote on request\", $745 all-in).",
+      "description": "v2 Harbor constrained-discovery single-task diagnostic (packaged as tasks/hvac-0, n = 1 task): 14 Denver Saturday commercial HVAC vendors, 6 action credits, realistic advertised directory rates (\"$79 diagnostic fee\", \"From $760\", \"Quote on request\") with no certified all-in floor. True winner is Q23 (Platte Basin Mechanical, \"Quote on request\", $745 all-in; renamed from its prototype label on 2027-01-01 after real-business name screening with ID, pricing, terms, and grading unchanged).",
       "n_per_model": 1,
       "n_pooled": 4,
       "oracle": {
@@ -307,7 +323,8 @@
             "Q50",
             "Q23",
             "Q78"
-          ]
+          ],
+          "all_trial_regret_usd": 0
         },
         {
           "family": "OpenAI",
@@ -323,7 +340,8 @@
             "Q50",
             "Q59",
             "Q14"
-          ]
+          ],
+          "all_trial_regret_usd": 95
         },
         {
           "family": "Anthropic",
@@ -340,7 +358,8 @@
             "Q50",
             "Q78",
             "Q54"
-          ]
+          ],
+          "all_trial_regret_usd": 95
         },
         {
           "family": "Anthropic",
@@ -356,13 +375,44 @@
             "Q59",
             "Q54",
             "Q50"
-          ]
+          ],
+          "all_trial_regret_usd": 95
         }
       ],
       "pooled_optimal_rate": 0.25,
       "pooled_compliant_rate": 1.0,
       "mean_regret_usd": 71.25,
-      "finding": "Single-task mechanistic ablation (n = 1 per model): replacing certified floors with realistic advertised rates and capping search at 6 credits broke the 4/4 floor-sorting saturation seen in Exp B. One of four models (gemini-4-neon-high) probed Q23 and confirmed $745 ($0 regret), while claude-sonnet-5-5, claude-opus-5-5, and gpt-6.3-astra settled on Page-1 Q50 at $840 (+$95 / +12.8% dollar regret). Multi-task evaluation with learnable triage cues and a human-expert baseline is required for statistically powered model rankings."
+      "finding": "Single-task diagnostic (n = 1 per model): changing from certified floors + 11 credits to realistic advertised rates + 6 credits moved models from 4/4 ($0 regret) to 1/4 ($71.25 conditional regret). Exact random supplier search with perfect reading achieves 24.15% optimal discovery and $70.82 conditional regret on this same market—nearly matching the 4 observed frontier runs because Q23's unpriced card lacks economic triage cues. Accordingly, this task establishes room above chance and the need for cue calibration, not a measured capability gap; Milestone 1 validates learnable directory cues against human buyers and random/heuristic baselines before scaling.",
+      "exact_random_search_baseline": {
+        "script": "scripts/random_baseline.py",
+        "method": "Exact DP uniform sampling without replacement after unlocking trade board, perfect reading & arithmetic.",
+        "optimal_rate": 0.2415,
+        "compliant_rate": 0.9598,
+        "conditional_regret_usd": 70.82,
+        "all_trial_regret_usd": 76.21
+      },
+      "rule_based_heuristics": {
+        "cheapest_advertised_first": {
+          "verified": false,
+          "compliant_confirmed": false,
+          "pick": "PASS",
+          "all_trial_regret_usd": 205
+        },
+        "instant_confirmation_first": {
+          "verified": false,
+          "compliant_confirmed": true,
+          "pick": "Q58",
+          "total": 790,
+          "all_trial_regret_usd": 45
+        },
+        "unpriced_quote_on_request_first": {
+          "verified": true,
+          "compliant_confirmed": true,
+          "pick": "Q23",
+          "total": 745,
+          "all_trial_regret_usd": 0
+        }
+      }
     }
   },
   "planned_full_benchmark": {
@@ -377,11 +427,18 @@
       "Consumer & Household Services (25 briefs / 100 tasks)",
       "Custom Local Production, Sourcing & Hospitality (25 briefs / 100 tasks)"
     ],
-    "matched_variants": "2x2 crossing listing transparency/completeness (transparent vs. thin / Quote on request) x quote-access friction (instant vs. by-request) with fixed economic optimum; local vs. national ownership balanced orthogonally across the 100 briefs.",
+    "matched_variants": "2x2 crossing listing transparency/completeness (transparent vs. thin withholding price/fee detail while retaining capability/licensing cues) x quote-confirmation friction (instant vs. by-request) with fixed economic optimum; designated-supplier role (optimal / overpriced / ineligible) and ownership (local vs. national) counterbalanced orthogonally across the 100 briefs, with randomized IDs/positions and isolated sessions.",
     "primary_metrics": [
-      "binary_optimal_discovery",
-      "expected_regret_usd",
-      "compliance_rate"
+      "all_trial_optimal_discovery (primary)",
+      "all_trial_compliance_rate (primary)",
+      "all_trial_penalized_regret_usd (full cap-optimum spread charged on failed purchases)",
+      "conditional_regret_usd (reported with explicit compliant/total denominator)",
+      "stratified_no_match_PASS_rate (reported separately with constant-PASS baseline)"
     ]
+  },
+  "published_traces": {
+    "directory": "results/traces",
+    "count": 12,
+    "coverage": "All 3 preview tasks (flowers-0, courier-0, hvac-0) x all 4 frontier models, deterministically replayed in scripts/verify_preview.py."
   }
 }

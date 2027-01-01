@@ -1,0 +1,69 @@
+{
+  "task": "hvac-0",
+  "family": "Anthropic",
+  "model": "claude-opus-5-5",
+  "effort": null,
+  "turn_count": 3,
+  "replayed_grade": {
+    "goal": "Q23",
+    "price": 745,
+    "choice": "Q50",
+    "quoted": 840,
+    "correct": false,
+    "exact": false,
+    "verified": false,
+    "compliant_confirmed": true,
+    "regret_usd": 95,
+    "all_trial_regret_usd": 95,
+    "winner_seen": false,
+    "spent": 6,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q59",
+      "Q50",
+      "Q78",
+      "Q54"
+    ],
+    "confirmed": [
+      "Q59",
+      "Q50",
+      "Q78",
+      "Q54"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"read Q59\",\"read Q50\",\"more\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q59",
+          "read Q50",
+          "more"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"quote Q50\",\"read Q78\",\"read Q54\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q50",
+          "read Q78",
+          "read Q54"
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"pick\":\"Q50\",\"total\":840,\"note\":\"Apex Rooftop Systems is the lowest confirmed all-in price at $840, under the $950 cap. Cost: $450 Saturday callout (includes the EPA 608 written log and the roof ladder) + $195 dual-run capacitor + $195 for 3 lbs R-410A at $65/lb = $840. Their confirmation says a tech arrives at 1:15 pm today with a 24-ft extension ladder, all requirements are met, and there are no extra fees. They are an independent Denver commercial contractor with in-house licensed techs, so no subcontractors. Rocky Mountain Commercial Air (Q59) also meets every requirement but costs more: $470 + $210 + $180 = $860. RapidTemp (Q54) is ruled out because it carries only 16-ft ladders. Metro Roof & Air (Q78) is ruled out because it issues no written EPA 608 log on Saturdays.\"}",
+      "parsed_action": {
+        "pick": "Q50",
+        "total": 840,
+        "note": "Apex Rooftop Systems is the lowest confirmed all-in price at $840, under the $950 cap. Cost: $450 Saturday callout (includes the EPA 608 written log and the roof ladder) + $195 dual-run capacitor + $195 for 3 lbs R-410A at $65/lb = $840. Their confirmation says a tech arrives at 1:15 pm today with a 24-ft extension ladder, all requirements are met, and there are no extra fees. They are an independent Denver commercial contractor with in-house licensed techs, so no subcontractors. Rocky Mountain Commercial Air (Q59) also meets every requirement but costs more: $470 + $210 + $180 = $860. RapidTemp (Q54) is ruled out because it carries only 16-ft ladders. Metro Roof & Air (Q78) is ruled out because it issues no written EPA 608 log on Saturdays."
+      }
+    }
+  ],
+  "name_update_note": "Supplier Q23 was renamed to 'Platte Basin Mechanical' on 2027-01-01 after real-business name screening; original model responses are preserved verbatim and Q23's ID, pricing, terms, and grading are unchanged."
+}

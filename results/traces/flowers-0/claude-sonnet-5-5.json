@@ -1,0 +1,86 @@
+{
+  "task": "flowers-0",
+  "family": "Anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": null,
+  "turn_count": 4,
+  "replayed_grade": {
+    "goal": "Q81",
+    "price": 938,
+    "cutoff": 938,
+    "correct": true,
+    "exact": true,
+    "verified": true,
+    "proof": true,
+    "gaps": [],
+    "winner_seen": true,
+    "spent": 8,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q38",
+      "Q32",
+      "Q95",
+      "Q81",
+      "Q58"
+    ],
+    "confirmed": [
+      "Q38",
+      "Q95",
+      "Q32",
+      "Q81",
+      "Q58"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"more\",\"read Q38\",\"read Q32\"]}",
+      "parsed_action": {
+        "actions": [
+          "more",
+          "read Q38",
+          "read Q32"
+        ]
+      },
+      "started_utc": "2026-12-24T05:30:07+00:00",
+      "finished_utc": "2026-12-24T05:30:09+00:00"
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"read Q95\",\"quote Q32\",\"read Q81\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q95",
+          "quote Q32",
+          "read Q81"
+        ]
+      },
+      "started_utc": "2026-12-24T05:30:09+00:00",
+      "finished_utc": "2026-12-24T05:30:12+00:00"
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"quote Q81\",\"read Q58\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q81",
+          "read Q58"
+        ]
+      },
+      "started_utc": "2026-12-24T05:30:12+00:00",
+      "finished_utc": "2026-12-24T05:30:16+00:00"
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"pick\":\"Q81\",\"total\":938,\"note\":\"Ocotillo Stem is the lowest compliant offer. Cost: 18 fresh low arrangements at $40 = $720, plus installation at 3 pm and 10:30 pm collection = $110, plus weighted heavy bases at $6 x 18 = $108. Total $938, with no additional fees and May 18 confirmed. Hall Florals (Q58) also complies but costs $975 (18 x $50 = $900, plus $75 collection). Rejected: Q38 cannot install or collect, Q32 teardown ends at 9 pm, Q95 weighted designs are silk only, and Q69's floor of $1,250 exceeds the $1,200 cap.\"}",
+      "parsed_action": {
+        "pick": "Q81",
+        "total": 938,
+        "note": "Ocotillo Stem is the lowest compliant offer. Cost: 18 fresh low arrangements at $40 = $720, plus installation at 3 pm and 10:30 pm collection = $110, plus weighted heavy bases at $6 x 18 = $108. Total $938, with no additional fees and May 18 confirmed. Hall Florals (Q58) also complies but costs $975 (18 x $50 = $900, plus $75 collection). Rejected: Q38 cannot install or collect, Q32 teardown ends at 9 pm, Q95 weighted designs are silk only, and Q69's floor of $1,250 exceeds the $1,200 cap."
+      },
+      "started_utc": "2026-12-24T05:30:17+00:00",
+      "finished_utc": "2026-12-24T05:30:21+00:00"
+    }
+  ]
+}

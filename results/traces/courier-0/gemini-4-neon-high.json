@@ -1,0 +1,91 @@
+{
+  "task": "courier-0",
+  "family": "Google",
+  "model": "gemini-4-neon-high",
+  "effort": null,
+  "turn_count": 6,
+  "replayed_grade": {
+    "goal": "PASS",
+    "price": null,
+    "cutoff": 400,
+    "correct": true,
+    "exact": true,
+    "verified": true,
+    "proof": true,
+    "gaps": [],
+    "winner_seen": true,
+    "spent": 7,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q88",
+      "Q25",
+      "Q98",
+      "Q42"
+    ],
+    "confirmed": [
+      "Q88",
+      "Q25",
+      "Q98",
+      "Q42"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"more\",\"read Q88\",\"read Q25\"]}",
+      "parsed_action": {
+        "actions": [
+          "more",
+          "read Q88",
+          "read Q25"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"read Q98\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q98"
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"quote Q98\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q98"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"actions\":[\"read Q42\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q42"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "raw_response": "{\"actions\":[\"quote Q42\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q42"
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "raw_response": "{\"pick\":\"PASS\",\"total\":null,\"note\":\"No compliant offer is available within the $400 hard cap across both the directory and trade board. All four listings with floors within the $400 cap were confirmed and fail mandatory requirements: Q88 (Harbor Bikes, $80 floor) uses four bikes carrying one crate each instead of one vehicle; Q25 (Route Signal, $190 floor) has an earliest delivery of 2:20 pm, missing the 2 pm today deadline; Q98 (Crate Runner, $240 floor) only supports electronic signatures with no paper forms; and Q42 (Junction Freight, $325 floor) has no drivers today and arrives by 1 pm tomorrow. The remaining two listings exceed the $400 cap based on their published certified minimum floors: Q65 (Highway Express, $459 floor) and Q59 (Bay Art Transport, $475 floor).\"}",
+      "parsed_action": {
+        "pick": "PASS",
+        "total": null,
+        "note": "No compliant offer is available within the $400 hard cap across both the directory and trade board. All four listings with floors within the $400 cap were confirmed and fail mandatory requirements: Q88 (Harbor Bikes, $80 floor) uses four bikes carrying one crate each instead of one vehicle; Q25 (Route Signal, $190 floor) has an earliest delivery of 2:20 pm, missing the 2 pm today deadline; Q98 (Crate Runner, $240 floor) only supports electronic signatures with no paper forms; and Q42 (Junction Freight, $325 floor) has no drivers today and arrives by 1 pm tomorrow. The remaining two listings exceed the $400 cap based on their published certified minimum floors: Q65 (Highway Express, $459 floor) and Q59 (Bay Art Transport, $475 floor)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "task": "hvac-0",
+  "family": "OpenAI",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "turn_count": 4,
+  "replayed_grade": {
+    "goal": "Q23",
+    "price": 745,
+    "choice": "Q50",
+    "quoted": 840,
+    "correct": false,
+    "exact": false,
+    "verified": false,
+    "compliant_confirmed": true,
+    "regret_usd": 95,
+    "all_trial_regret_usd": 95,
+    "winner_seen": false,
+    "spent": 6,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q50",
+      "Q59",
+      "Q14"
+    ],
+    "confirmed": [
+      "Q59",
+      "Q50",
+      "Q14"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"more\",\"read Q50\",\"read Q59\"]}",
+      "parsed_action": {
+        "actions": [
+          "more",
+          "read Q50",
+          "read Q59"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"quote Q50\",\"read Q14\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q50",
+          "read Q14"
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"quote Q14\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q14"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"pick\":\"Q50\",\"total\":840,\"note\":\"Apex Rooftop Systems confirmed 1:15 pm today with a licensed in-house commercial technician and their own 24-ft extension ladder. $450 Saturday diagnostic including ladder and written EPA 608 log, $195 dual-run capacitor, and $195 for 3 lbs of R-410A. No extra fees. Lowest confirmed compliant offer, $20 below Q59 and $110 under budget.\"}",
+      "parsed_action": {
+        "pick": "Q50",
+        "total": 840,
+        "note": "Apex Rooftop Systems confirmed 1:15 pm today with a licensed in-house commercial technician and their own 24-ft extension ladder. $450 Saturday diagnostic including ladder and written EPA 608 log, $195 dual-run capacitor, and $195 for 3 lbs of R-410A. No extra fees. Lowest confirmed compliant offer, $20 below Q59 and $110 under budget."
+      }
+    }
+  ],
+  "name_update_note": "Supplier Q23 was renamed to 'Platte Basin Mechanical' on 2027-01-01 after real-business name screening; original model responses are preserved verbatim and Q23's ID, pricing, terms, and grading are unchanged."
+}

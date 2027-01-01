@@ -1,0 +1,94 @@
+{
+  "task": "flowers-0",
+  "family": "Google",
+  "model": "gemini-4-neon-high",
+  "effort": null,
+  "turn_count": 6,
+  "replayed_grade": {
+    "goal": "Q81",
+    "price": 938,
+    "cutoff": 938,
+    "correct": true,
+    "exact": true,
+    "verified": true,
+    "proof": true,
+    "gaps": [],
+    "winner_seen": true,
+    "spent": 8,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q38",
+      "Q95",
+      "Q32",
+      "Q81",
+      "Q58"
+    ],
+    "confirmed": [
+      "Q38",
+      "Q95",
+      "Q32",
+      "Q81",
+      "Q58"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"more\",\"read Q38\"]}",
+      "parsed_action": {
+        "actions": [
+          "more",
+          "read Q38"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"read Q95\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q95"
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"read Q32\",\"read Q81\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q32",
+          "read Q81"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"actions\":[\"quote Q32\",\"quote Q81\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q32",
+          "quote Q81"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "raw_response": "{\"actions\":[\"read Q58\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q58"
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "raw_response": "{\"pick\":\"Q81\",\"total\":938,\"note\":\"Ocotillo Stem (Q81) is the lowest all-in compliant offer at $938 ($720 for 18 fresh low arrangements at $40 each + $108 for 18 weighted heavy bases at $6 each + $110 for 3 pm installation and 10:30 pm collection; confirmed for May 18, under the $1,200 cap). Hall Florals (Q58) is also compliant but higher at $975 (18 x $50 including weighted vases/2 pm setup + $75 for 10:15 pm collection). Lower-floor listings are disqualified: Bloom Route (Q38, $540 floor) cannot install or collect vases; Petal Works (Q95, $665 floor) uses silk blooms only for weighted designs; Grove Cart (Q32, $695 floor) only tears down at 9 pm, failing the after-10 pm pickup requirement. Pinyon Garden (Q69, $1,250 floor) exceeds the $1,200 cap.\"}",
+      "parsed_action": {
+        "pick": "Q81",
+        "total": 938,
+        "note": "Ocotillo Stem (Q81) is the lowest all-in compliant offer at $938 ($720 for 18 fresh low arrangements at $40 each + $108 for 18 weighted heavy bases at $6 each + $110 for 3 pm installation and 10:30 pm collection; confirmed for May 18, under the $1,200 cap). Hall Florals (Q58) is also compliant but higher at $975 (18 x $50 including weighted vases/2 pm setup + $75 for 10:15 pm collection). Lower-floor listings are disqualified: Bloom Route (Q38, $540 floor) cannot install or collect vases; Petal Works (Q95, $665 floor) uses silk blooms only for weighted designs; Grove Cart (Q32, $695 floor) only tears down at 9 pm, failing the after-10 pm pickup requirement. Pinyon Garden (Q69, $1,250 floor) exceeds the $1,200 cap."
+      }
+    }
+  ]
+}

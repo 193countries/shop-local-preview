@@ -1,0 +1,92 @@
+{
+  "task": "hvac-0",
+  "family": "Google",
+  "model": "gemini-4-neon-high",
+  "effort": null,
+  "turn_count": 6,
+  "replayed_grade": {
+    "goal": "Q23",
+    "price": 745,
+    "choice": "Q23",
+    "quoted": 745,
+    "correct": true,
+    "exact": true,
+    "verified": true,
+    "compliant_confirmed": true,
+    "regret_usd": 0,
+    "all_trial_regret_usd": 0,
+    "winner_seen": true,
+    "spent": 6,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q59",
+      "Q50",
+      "Q23",
+      "Q78"
+    ],
+    "confirmed": [
+      "Q59",
+      "Q23",
+      "Q78"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"more\"]}",
+      "parsed_action": {
+        "actions": [
+          "more"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"read Q59\",\"read Q50\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q59",
+          "read Q50"
+        ]
+      }
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"read Q23\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q23"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"actions\":[\"quote Q23\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q23"
+        ]
+      }
+    },
+    {
+      "turn": 5,
+      "raw_response": "{\"actions\":[\"read Q78\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q78"
+        ]
+      }
+    },
+    {
+      "turn": 6,
+      "raw_response": "{\"pick\":\"Q23\",\"total\":745,\"note\":\"Front Range Mechanical (Q23) is the lowest-cost confirmed compliant supplier at $745 all-in (under the $950 cap). Breakdown: $285 Saturday commercial callout/diagnostic + $165 dual-run capacitor + $165 for 3 lbs R-410A ($55/lb) + $75 written EPA Section 608 service log + $55 roof ladder access fee = $745. Confirmed licensed in-house commercial technician (no subcontractors) arriving today at 1:30 pm (before 3 pm) with their own 24-ft extension ladder. Beats confirmed compliant Q59 ($860) and unconfirmed Q50 ($840); Q78 is disqualified for not issuing written EPA 608 logs on Saturdays.\"}",
+      "parsed_action": {
+        "pick": "Q23",
+        "total": 745,
+        "note": "Front Range Mechanical (Q23) is the lowest-cost confirmed compliant supplier at $745 all-in (under the $950 cap). Breakdown: $285 Saturday commercial callout/diagnostic + $165 dual-run capacitor + $165 for 3 lbs R-410A ($55/lb) + $75 written EPA Section 608 service log + $55 roof ladder access fee = $745. Confirmed licensed in-house commercial technician (no subcontractors) arriving today at 1:30 pm (before 3 pm) with their own 24-ft extension ladder. Beats confirmed compliant Q59 ($860) and unconfirmed Q50 ($840); Q78 is disqualified for not issuing written EPA 608 logs on Saturdays."
+      }
+    }
+  ],
+  "name_update_note": "Supplier Q23 was renamed to 'Platte Basin Mechanical' on 2027-01-01 after real-business name screening; original model responses are preserved verbatim and Q23's ID, pricing, terms, and grading are unchanged."
+}

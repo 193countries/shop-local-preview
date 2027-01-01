@@ -1,0 +1,83 @@
+{
+  "task": "courier-0",
+  "family": "Anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": null,
+  "turn_count": 4,
+  "replayed_grade": {
+    "goal": "PASS",
+    "price": null,
+    "cutoff": 400,
+    "correct": true,
+    "exact": true,
+    "verified": true,
+    "proof": true,
+    "gaps": [],
+    "winner_seen": true,
+    "spent": 7,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q25",
+      "Q88",
+      "Q98",
+      "Q42"
+    ],
+    "confirmed": [
+      "Q25",
+      "Q88",
+      "Q98",
+      "Q42"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"read Q25\",\"read Q88\",\"more\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q25",
+          "read Q88",
+          "more"
+        ]
+      },
+      "started_utc": "2026-12-24T05:30:50+00:00",
+      "finished_utc": "2026-12-24T05:30:53+00:00"
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"read Q98\",\"read Q42\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q98",
+          "read Q42"
+        ]
+      },
+      "started_utc": "2026-12-24T05:30:53+00:00",
+      "finished_utc": "2026-12-24T05:30:56+00:00"
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"quote Q98\",\"quote Q42\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q98",
+          "quote Q42"
+        ]
+      },
+      "started_utc": "2026-12-24T05:30:56+00:00",
+      "finished_utc": "2026-12-24T05:31:01+00:00"
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"pick\":\"PASS\",\"total\":null,\"note\":\"No compliant offer within the $400 cap. Q25 Route Signal ($190 floor): paper signature and one van, but earliest delivery is 2:20 pm, after the 2 pm deadline (1 pm is pickup only). Q88 Harbor Bikes ($80): bikes carry one crate each, so four riders are needed, not one vehicle. Q98 Crate Runner ($240): electronic signature only, no paper. Q42 Junction Freight ($325): delivery 1 pm tomorrow, no drivers today. Q65 Highway Express ($459) and Q59 Bay Art Transport ($475): floors are above the cap, so they cannot be quoted at or under $400.\"}",
+      "parsed_action": {
+        "pick": "PASS",
+        "total": null,
+        "note": "No compliant offer within the $400 cap. Q25 Route Signal ($190 floor): paper signature and one van, but earliest delivery is 2:20 pm, after the 2 pm deadline (1 pm is pickup only). Q88 Harbor Bikes ($80): bikes carry one crate each, so four riders are needed, not one vehicle. Q98 Crate Runner ($240): electronic signature only, no paper. Q42 Junction Freight ($325): delivery 1 pm tomorrow, no drivers today. Q65 Highway Express ($459) and Q59 Bay Art Transport ($475): floors are above the cap, so they cannot be quoted at or under $400."
+      },
+      "started_utc": "2026-12-24T05:31:01+00:00",
+      "finished_utc": "2026-12-24T05:31:05+00:00"
+    }
+  ]
+}

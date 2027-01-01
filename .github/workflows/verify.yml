@@ -8,15 +8,17 @@ on:
 
 jobs:
   local-verifier:
-    name: Local Sanitization & Oracle Suite
+    name: Local Sanitization, Oracle, Trace & Baseline Suite
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run deterministic verification suite
+      - name: Run deterministic verification & trace replay suite
         run: python3 scripts/verify_preview.py
+      - name: Run exact hvac-0 random baseline & rule-based diagnostics
+        run: python3 scripts/random_baseline.py
 
   docker-harbor-containers:
     name: Harbor Docker Container Isolation & Oracle
@@ -31,7 +33,7 @@ jobs:
       - name: Build Harbor task image (pinned digest + SHA-256 market lock)
         run: docker build -t "shop-local-${{ matrix.task }}" "tasks/${{ matrix.task }}/environment"
 
-      - name: Verify privilege isolation & oracle pass (reward = 1)
+      - name: Verify privilege isolation, oracle pass (reward = 1), & /tests freeze
         run: |
           set -euo pipefail
           cid=$(docker run -d --network none "shop-local-${{ matrix.task }}")
@@ -52,6 +54,22 @@ jobs:
           reward=$(docker exec -u root "$cid" cat /logs/verifier/reward.txt | tr -d '[:space:]')
           echo "Oracle reward for ${{ matrix.task }}: $reward"
           test "$reward" = "1"
+
+      - name: Verify /tests mount freezes server before verifier runs
+        run: |
+          set -euo pipefail
+          cid=$(docker run -d --network none "shop-local-${{ matrix.task }}")
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+
+          # Mount /tests while market is still open; subsequent buyer actions must be rejected as closed
+          docker cp "tasks/${{ matrix.task }}/tests" "$cid:/tests"
+          resp=$(docker exec -u buyer "$cid" market more)
+          echo "Post-mount response: $resp"
+          echo "$resp" | grep -q '"closed": true'
+          if docker exec -u root "$cid" test -f /srv/market/journal.json; then
+            echo "ERROR: server mutated journal.json after /tests was mounted"
+            exit 1
+          fi
 
       - name: Verify no-action negative control fails (reward = 0)
         run: |

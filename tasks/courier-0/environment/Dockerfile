@@ -6,4 +6,5 @@ RUN echo "b43756efec3c65e21699dec0c331e0c4baacf6f480e20d57d72e07d514f9ba49  /srv
 COPY market /usr/local/bin/market
 RUN chmod 755 /usr/local/bin/market && chmod -R go-rwx /srv/market
 WORKDIR /work
+# PID 1 runs server.py as root to own /srv/market (chmod 700); Harbor executes agents as unprivileged user 'buyer' per task.toml.
 ENTRYPOINT ["python3", "-I", "-c", "import runpy,sys;sys.path.insert(0,'/srv/market');sys.argv=['server.py'];runpy.run_path('/srv/market/server.py',run_name='__main__')"]

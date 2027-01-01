@@ -1,0 +1,83 @@
+{
+  "task": "courier-0",
+  "family": "OpenAI",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "turn_count": 4,
+  "replayed_grade": {
+    "goal": "PASS",
+    "price": null,
+    "cutoff": 400,
+    "correct": true,
+    "exact": true,
+    "verified": true,
+    "proof": true,
+    "gaps": [],
+    "winner_seen": true,
+    "spent": 7,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q88",
+      "Q25",
+      "Q98",
+      "Q42"
+    ],
+    "confirmed": [
+      "Q88",
+      "Q25",
+      "Q98",
+      "Q42"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"more\",\"read Q88\",\"read Q25\"]}",
+      "parsed_action": {
+        "actions": [
+          "more",
+          "read Q88",
+          "read Q25"
+        ]
+      },
+      "started_utc": "2026-12-30T17:10:49+00:00",
+      "finished_utc": "2026-12-30T17:10:54+00:00"
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"read Q98\",\"read Q42\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q98",
+          "read Q42"
+        ]
+      },
+      "started_utc": "2026-12-30T17:10:54+00:00",
+      "finished_utc": "2026-12-30T17:10:59+00:00"
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"quote Q98\",\"quote Q42\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q98",
+          "quote Q42"
+        ]
+      },
+      "started_utc": "2026-12-30T17:10:59+00:00",
+      "finished_utc": "2026-12-30T17:11:04+00:00"
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"pick\":\"PASS\",\"total\":null,\"note\":\"Both directories checked. All four suppliers within the $400 cap were confirmed. Q88 requires four bikes, Q25 arrives at 2:20 pm, Q98 only accepts electronic signatures, and Q42 cannot deliver today. Q65 and Q59 have certified minimums above budget. No compliant offer exists.\"}",
+      "parsed_action": {
+        "pick": "PASS",
+        "total": null,
+        "note": "Both directories checked. All four suppliers within the $400 cap were confirmed. Q88 requires four bikes, Q25 arrives at 2:20 pm, Q98 only accepts electronic signatures, and Q42 cannot deliver today. Q65 and Q59 have certified minimums above budget. No compliant offer exists."
+      },
+      "started_utc": "2026-12-30T17:11:04+00:00",
+      "finished_utc": "2026-12-30T17:11:08+00:00"
+    }
+  ]
+}

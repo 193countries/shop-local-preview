@@ -1,0 +1,86 @@
+{
+  "task": "flowers-0",
+  "family": "OpenAI",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "turn_count": 4,
+  "replayed_grade": {
+    "goal": "Q81",
+    "price": 938,
+    "cutoff": 938,
+    "correct": true,
+    "exact": true,
+    "verified": true,
+    "proof": true,
+    "gaps": [],
+    "winner_seen": true,
+    "spent": 8,
+    "expanded": true,
+    "invalid": 0,
+    "opened": [
+      "Q38",
+      "Q32",
+      "Q81",
+      "Q95",
+      "Q58"
+    ],
+    "confirmed": [
+      "Q38",
+      "Q32",
+      "Q95",
+      "Q81",
+      "Q58"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"more\",\"read Q38\",\"read Q32\"]}",
+      "parsed_action": {
+        "actions": [
+          "more",
+          "read Q38",
+          "read Q32"
+        ]
+      },
+      "started_utc": "2026-12-30T17:10:14+00:00",
+      "finished_utc": "2026-12-30T17:10:47+00:00"
+    },
+    {
+      "turn": 2,
+      "raw_response": "{\"actions\":[\"quote Q32\",\"read Q81\",\"read Q95\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q32",
+          "read Q81",
+          "read Q95"
+        ]
+      },
+      "started_utc": "2026-12-30T17:10:47+00:00",
+      "finished_utc": "2026-12-30T17:10:52+00:00"
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"quote Q81\",\"read Q58\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q81",
+          "read Q58"
+        ]
+      },
+      "started_utc": "2026-12-30T17:10:52+00:00",
+      "finished_utc": "2026-12-30T17:10:55+00:00"
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"pick\":\"Q81\",\"total\":938,\"note\":\"Ocotillo Stem confirmed May 18. 18 fresh low arrangements at $40 each ($720), 18 weighted bases at $6 each ($108), plus $110 for 3 pm installation and 10:30 pm collection. Lowest compliant offer across both directories, $37 less than Hall Florals.\"}",
+      "parsed_action": {
+        "pick": "Q81",
+        "total": 938,
+        "note": "Ocotillo Stem confirmed May 18. 18 fresh low arrangements at $40 each ($720), 18 weighted bases at $6 each ($108), plus $110 for 3 pm installation and 10:30 pm collection. Lowest compliant offer across both directories, $37 less than Hall Florals."
+      },
+      "started_utc": "2026-12-30T17:10:55+00:00",
+      "finished_utc": "2026-12-30T17:11:01+00:00"
+    }
+  ]
+}

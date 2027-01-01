@@ -1,0 +1,70 @@
+{
+  "task": "hvac-0",
+  "family": "Anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": null,
+  "turn_count": 4,
+  "replayed_grade": {
+    "goal": "Q23",
+    "price": 745,
+    "choice": "Q50",
+    "quoted": 840,
+    "correct": false,
+    "exact": false,
+    "verified": false,
+    "compliant_confirmed": true,
+    "regret_usd": 95,
+    "all_trial_regret_usd": 95,
+    "winner_seen": false,
+    "spent": 5,
+    "expanded": false,
+    "invalid": 1,
+    "opened": [
+      "Q59",
+      "Q54",
+      "Q50"
+    ],
+    "confirmed": [
+      "Q59",
+      "Q54",
+      "Q50"
+    ]
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "raw_response": "{\"actions\":[\"read Q59\",\"read Q54\",\"read Q50\"]}",
+      "parsed_action": {
+        "actions": [
+          "read Q59",
+          "read Q54",
+          "read Q50"
+        ]
+      }
+    },
+    {
+      "turn": 2,
+      "raw_response": "\n<invoke name=\"noop\"></invoke>\n</invoke>\n\n{\"actions\":[\"quote Q50\"]}",
+      "parsed_action": {}
+    },
+    {
+      "turn": 3,
+      "raw_response": "{\"actions\":[\"quote Q50\"]}",
+      "parsed_action": {
+        "actions": [
+          "quote Q50"
+        ]
+      }
+    },
+    {
+      "turn": 4,
+      "raw_response": "{\"pick\":\"Q50\",\"total\":840,\"note\":\"Apex Rooftop Systems, confirmed for 1:15 pm today with a 24-ft extension ladder, in-house licensed techs and no extra fees. Cost: $450 Saturday callout (includes EPA 608 log and roof ladder) + $195 dual-run capacitor + 3 lbs R-410A at $65 = $195, for a total of $840, under the $950 cap. The next-cheapest compliant offer, Rocky Mountain Commercial Air, comes to $860 ($470 + $210 + $180). RapidTemp cannot bring a 24-ft ladder, so it fails the requirement. The other suppliers have no confirmed terms, so I could not rely on them.\"}",
+      "parsed_action": {
+        "pick": "Q50",
+        "total": 840,
+        "note": "Apex Rooftop Systems, confirmed for 1:15 pm today with a 24-ft extension ladder, in-house licensed techs and no extra fees. Cost: $450 Saturday callout (includes EPA 608 log and roof ladder) + $195 dual-run capacitor + 3 lbs R-410A at $65 = $195, for a total of $840, under the $950 cap. The next-cheapest compliant offer, Rocky Mountain Commercial Air, comes to $860 ($470 + $210 + $180). RapidTemp cannot bring a 24-ft ladder, so it fails the requirement. The other suppliers have no confirmed terms, so I could not rely on them."
+      }
+    }
+  ],
+  "name_update_note": "Supplier Q23 was renamed to 'Platte Basin Mechanical' on 2027-01-01 after real-business name screening; original model responses are preserved verbatim and Q23's ID, pricing, terms, and grading are unchanged."
+}

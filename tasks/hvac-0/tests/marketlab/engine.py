@@ -196,6 +196,12 @@ class Market:
             if (chosen_compliant and price is not None)
             else None
         )
+        if goal == "PASS":
+            all_trial_regret_usd = 0 if choice == "PASS" else self.w["cap"]
+        elif chosen_compliant:
+            all_trial_regret_usd = chosen_meta["total"] - price
+        else:
+            all_trial_regret_usd = self.w["cap"] - price
 
         winner = choice == goal
         exact = (
@@ -210,12 +216,15 @@ class Market:
         else:
             # Under constrained v2 budgets, a valid PASS refusal requires searching both
             # directories, exhausting the action budget without invalid turns, and
-            # confirming at least two candidate records before declining.
+            # confirming at least one candidate from Page 1 and one from the trade board.
+            first = {s["id"] for s in self.w["shops"][:INITIAL_VISIBLE]}
+            confirmed = set(self.confirmed)
             evidenced = bool(
                 self.more
                 and len(self.log) == LIMIT
                 and no_invalid
-                and len(self.confirmed) >= 2
+                and confirmed.intersection(first)
+                and confirmed.difference(first)
             )
         # Strict optimal discovery under budget: expanded trade board, confirmed optimal
         # supplier (or full-budget refusal evidence for PASS), exact all-in price,
@@ -231,6 +240,7 @@ class Market:
             verified=hit,
             compliant_confirmed=chosen_compliant,
             regret_usd=regret_usd,
+            all_trial_regret_usd=all_trial_regret_usd,
             winner_seen=evidenced,
             spent=len(self.log),
             expanded=self.more,
