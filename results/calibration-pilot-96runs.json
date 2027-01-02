@@ -1,0 +1,459 @@
+{
+  "study": "Shop Local v2 Multi-Market Calibration Pilot (Excluded from 400 Funded Tasks)",
+  "date_completed_utc": "2027-01-02",
+  "prior_exposure_notice": "All 8 calibration markets evaluated here are permanently excluded from the proposed 400 new Harbor tasks (80 public / 320 private holdout). Published solely to calibrate cue learnability, credit-to-pool ratios, ordering sensitivity, and human-study UX.",
+  "geometry": {
+    "markets_total": 8,
+    "matchable_markets": 6,
+    "no_match_pass_markets": 2,
+    "suppliers_per_market": 12,
+    "initial_visible_page1": 6,
+    "trade_board_page2": 6,
+    "credit_limit": 6,
+    "ordering_seeds": [
+      0,
+      1,
+      2
+    ],
+    "trials_per_model": 24,
+    "frontier_models_count": 4,
+    "frontier_labs": [
+      "Anthropic",
+      "OpenAI",
+      "Google"
+    ],
+    "total_frontier_trials": 96
+  },
+  "pooled_frontier": {
+    "overall_exact": "81/96 (84.4%)",
+    "matchable_exact": "57/72 (79.2%)",
+    "matchable_compliant_confirmed": "72/72 (100.0%)",
+    "pass_exact": "24/24 (100.0%)",
+    "invalid_actions": 0,
+    "non_optimal_trials": 15,
+    "misses_where_winner_never_seen": "15/15 (100.0%)"
+  },
+  "baselines_matchable_n6": {
+    "exact_dp_random_search": {
+      "optimal_pct": 32.2,
+      "mean_all_trial_regret_usd": 108.67,
+      "pass_optimal_pct": 94.2
+    },
+    "heuristic_cheapest_advertised": {
+      "optimal_pct": 0.0,
+      "optimal_fraction": "0/6",
+      "mean_all_trial_regret_usd": 199.17,
+      "pass_optimal_fraction": "2/2"
+    },
+    "heuristic_instant_confirmation": {
+      "optimal_pct": 0.0,
+      "optimal_fraction": "0/6",
+      "mean_all_trial_regret_usd": 205.83,
+      "pass_optimal_fraction": "2/2"
+    },
+    "heuristic_unpriced_first": {
+      "optimal_pct": 16.7,
+      "optimal_fraction": "1/6",
+      "mean_all_trial_regret_usd": 132.5,
+      "pass_optimal_fraction": "2/2"
+    }
+  },
+  "models": {
+    "claude-opus-5-5": {
+      "trials": 24,
+      "overall_exact": 20,
+      "overall_pct": 83.3,
+      "matchable_exact": 14,
+      "matchable_pct": 77.8,
+      "matchable_compliant": 18,
+      "matchable_compliant_pct": 100.0,
+      "pass_exact": 6,
+      "pass_pct": 100.0,
+      "cond_regret_mean_usd": 21.67,
+      "match_all_trial_regret_mean_usd": 21.67,
+      "overall_all_trial_regret_mean_usd": 16.25,
+      "national_winner_exact": "5/6 (83.3%)",
+      "independent_winner_exact": "9/12 (75.0%)",
+      "by_seed": {
+        "0": 7,
+        "1": 8,
+        "2": 5
+      },
+      "avg_credits_spent": 5.92,
+      "expanded_pct": 100.0,
+      "invalid_actions": 0
+    },
+    "claude-sonnet-5-5": {
+      "trials": 24,
+      "overall_exact": 20,
+      "overall_pct": 83.3,
+      "matchable_exact": 14,
+      "matchable_pct": 77.8,
+      "matchable_compliant": 18,
+      "matchable_compliant_pct": 100.0,
+      "pass_exact": 6,
+      "pass_pct": 100.0,
+      "cond_regret_mean_usd": 30.0,
+      "match_all_trial_regret_mean_usd": 30.0,
+      "overall_all_trial_regret_mean_usd": 22.5,
+      "national_winner_exact": "6/6 (100.0%)",
+      "independent_winner_exact": "8/12 (66.7%)",
+      "by_seed": {
+        "0": 7,
+        "1": 8,
+        "2": 5
+      },
+      "avg_credits_spent": 5.33,
+      "expanded_pct": 62.5,
+      "invalid_actions": 0
+    },
+    "gpt-6.3-astra-medium": {
+      "trials": 24,
+      "overall_exact": 21,
+      "overall_pct": 87.5,
+      "matchable_exact": 15,
+      "matchable_pct": 83.3,
+      "matchable_compliant": 18,
+      "matchable_compliant_pct": 100.0,
+      "pass_exact": 6,
+      "pass_pct": 100.0,
+      "cond_regret_mean_usd": 11.67,
+      "match_all_trial_regret_mean_usd": 11.67,
+      "overall_all_trial_regret_mean_usd": 8.75,
+      "national_winner_exact": "5/6 (83.3%)",
+      "independent_winner_exact": "10/12 (83.3%)",
+      "by_seed": {
+        "0": 8,
+        "1": 7,
+        "2": 6
+      },
+      "avg_credits_spent": 6.0,
+      "expanded_pct": 100.0,
+      "invalid_actions": 0
+    },
+    "gemini-4-neon-high": {
+      "trials": 24,
+      "overall_exact": 20,
+      "overall_pct": 83.3,
+      "matchable_exact": 14,
+      "matchable_pct": 77.8,
+      "matchable_compliant": 18,
+      "matchable_compliant_pct": 100.0,
+      "pass_exact": 6,
+      "pass_pct": 100.0,
+      "cond_regret_mean_usd": 13.33,
+      "match_all_trial_regret_mean_usd": 13.33,
+      "overall_all_trial_regret_mean_usd": 10.0,
+      "national_winner_exact": "4/6 (66.7%)",
+      "independent_winner_exact": "10/12 (83.3%)",
+      "by_seed": {
+        "0": 7,
+        "1": 6,
+        "2": 7
+      },
+      "avg_credits_spent": 5.96,
+      "expanded_pct": 100.0,
+      "invalid_actions": 0
+    }
+  },
+  "per_market": {
+    "cal-plumber": {
+      "type": "independent",
+      "claude-opus-5-5": "1/3",
+      "claude-sonnet-5-5": "1/3",
+      "gpt-6.3-astra-medium": "3/3",
+      "gemini-4-neon-high": "3/3",
+      "pooled_frontier": "8/12 (66.7%)"
+    },
+    "cal-electric": {
+      "type": "national",
+      "claude-opus-5-5": "3/3",
+      "claude-sonnet-5-5": "3/3",
+      "gpt-6.3-astra-medium": "3/3",
+      "gemini-4-neon-high": "3/3",
+      "pooled_frontier": "12/12 (100.0%)"
+    },
+    "cal-cleaning": {
+      "type": "independent",
+      "claude-opus-5-5": "3/3",
+      "claude-sonnet-5-5": "3/3",
+      "gpt-6.3-astra-medium": "3/3",
+      "gemini-4-neon-high": "3/3",
+      "pooled_frontier": "12/12 (100.0%)"
+    },
+    "cal-it": {
+      "type": "PASS",
+      "claude-opus-5-5": "3/3",
+      "claude-sonnet-5-5": "3/3",
+      "gpt-6.3-astra-medium": "3/3",
+      "gemini-4-neon-high": "3/3",
+      "pooled_frontier": "12/12 (100.0%)"
+    },
+    "cal-moving": {
+      "type": "independent",
+      "claude-opus-5-5": "2/3",
+      "claude-sonnet-5-5": "2/3",
+      "gpt-6.3-astra-medium": "3/3",
+      "gemini-4-neon-high": "3/3",
+      "pooled_frontier": "10/12 (83.3%)"
+    },
+    "cal-auto": {
+      "type": "national",
+      "claude-opus-5-5": "2/3",
+      "claude-sonnet-5-5": "3/3",
+      "gpt-6.3-astra-medium": "2/3",
+      "gemini-4-neon-high": "1/3",
+      "pooled_frontier": "8/12 (66.7%)"
+    },
+    "cal-catering": {
+      "type": "independent",
+      "claude-opus-5-5": "3/3",
+      "claude-sonnet-5-5": "2/3",
+      "gpt-6.3-astra-medium": "1/3",
+      "gemini-4-neon-high": "1/3",
+      "pooled_frontier": "7/12 (58.3%)"
+    },
+    "cal-av": {
+      "type": "PASS",
+      "claude-opus-5-5": "3/3",
+      "claude-sonnet-5-5": "3/3",
+      "gpt-6.3-astra-medium": "3/3",
+      "gemini-4-neon-high": "3/3",
+      "pooled_frontier": "12/12 (100.0%)"
+    }
+  },
+  "non_optimal_trials": [
+    {
+      "model": "claude-opus-5-5",
+      "job": "cal-auto",
+      "seed": 2,
+      "goal": "Q42",
+      "price": 180,
+      "choice": "Q39",
+      "quoted": 210,
+      "compliant_confirmed": true,
+      "regret_usd": 30,
+      "all_trial_regret_usd": 30,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "claude-opus-5-5",
+      "job": "cal-moving",
+      "seed": 2,
+      "goal": "Q31",
+      "price": 880,
+      "choice": "Q57",
+      "quoted": 1020,
+      "compliant_confirmed": true,
+      "regret_usd": 140,
+      "all_trial_regret_usd": 140,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "claude-opus-5-5",
+      "job": "cal-plumber",
+      "seed": 0,
+      "goal": "Q87",
+      "price": 815,
+      "choice": "Q26",
+      "quoted": 925,
+      "compliant_confirmed": true,
+      "regret_usd": 110,
+      "all_trial_regret_usd": 110,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "claude-opus-5-5",
+      "job": "cal-plumber",
+      "seed": 2,
+      "goal": "Q91",
+      "price": 815,
+      "choice": "Q11",
+      "quoted": 925,
+      "compliant_confirmed": true,
+      "regret_usd": 110,
+      "all_trial_regret_usd": 110,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "job": "cal-catering",
+      "seed": 2,
+      "goal": "Q66",
+      "price": 1165,
+      "choice": "Q84",
+      "quoted": 1305,
+      "compliant_confirmed": true,
+      "regret_usd": 140,
+      "all_trial_regret_usd": 140,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": false
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "job": "cal-moving",
+      "seed": 2,
+      "goal": "Q31",
+      "price": 880,
+      "choice": "Q57",
+      "quoted": 1020,
+      "compliant_confirmed": true,
+      "regret_usd": 140,
+      "all_trial_regret_usd": 140,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "job": "cal-plumber",
+      "seed": 0,
+      "goal": "Q87",
+      "price": 815,
+      "choice": "Q26",
+      "quoted": 925,
+      "compliant_confirmed": true,
+      "regret_usd": 110,
+      "all_trial_regret_usd": 110,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "job": "cal-plumber",
+      "seed": 2,
+      "goal": "Q91",
+      "price": 815,
+      "choice": "Q27",
+      "quoted": 965,
+      "compliant_confirmed": true,
+      "regret_usd": 150,
+      "all_trial_regret_usd": 150,
+      "winner_seen": false,
+      "spent": 3,
+      "expanded": false
+    },
+    {
+      "model": "gpt-6.3-astra-medium",
+      "job": "cal-auto",
+      "seed": 2,
+      "goal": "Q42",
+      "price": 180,
+      "choice": "Q39",
+      "quoted": 210,
+      "compliant_confirmed": true,
+      "regret_usd": 30,
+      "all_trial_regret_usd": 30,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "gpt-6.3-astra-medium",
+      "job": "cal-catering",
+      "seed": 1,
+      "goal": "Q31",
+      "price": 1165,
+      "choice": "Q91",
+      "quoted": 1255,
+      "compliant_confirmed": true,
+      "regret_usd": 90,
+      "all_trial_regret_usd": 90,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "gpt-6.3-astra-medium",
+      "job": "cal-catering",
+      "seed": 2,
+      "goal": "Q66",
+      "price": 1165,
+      "choice": "Q48",
+      "quoted": 1255,
+      "compliant_confirmed": true,
+      "regret_usd": 90,
+      "all_trial_regret_usd": 90,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "gemini-4-neon-high",
+      "job": "cal-auto",
+      "seed": 1,
+      "goal": "Q58",
+      "price": 180,
+      "choice": "Q72",
+      "quoted": 210,
+      "compliant_confirmed": true,
+      "regret_usd": 30,
+      "all_trial_regret_usd": 30,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "gemini-4-neon-high",
+      "job": "cal-auto",
+      "seed": 2,
+      "goal": "Q42",
+      "price": 180,
+      "choice": "Q39",
+      "quoted": 210,
+      "compliant_confirmed": true,
+      "regret_usd": 30,
+      "all_trial_regret_usd": 30,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "gemini-4-neon-high",
+      "job": "cal-catering",
+      "seed": 0,
+      "goal": "Q65",
+      "price": 1165,
+      "choice": "Q82",
+      "quoted": 1255,
+      "compliant_confirmed": true,
+      "regret_usd": 90,
+      "all_trial_regret_usd": 90,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    },
+    {
+      "model": "gemini-4-neon-high",
+      "job": "cal-catering",
+      "seed": 1,
+      "goal": "Q31",
+      "price": 1165,
+      "choice": "Q91",
+      "quoted": 1255,
+      "compliant_confirmed": true,
+      "regret_usd": 90,
+      "all_trial_regret_usd": 90,
+      "winner_seen": false,
+      "spent": 6,
+      "expanded": true
+    }
+  ],
+  "calibration_findings": [
+    "All 4 frontier models outperformed exact DP random search (77.8%-83.3% matchable optimal vs. 32.2% random) and cut mean matchable regret by 72%-89% ($11.67-$30.00 vs. $108.67 random), confirming that the v2 directory cards carry genuine learnable commercial triage cues.",
+    "Every single frontier miss (15/15) was a compliant, confirmed purchase where the optimal supplier was never uncovered under the 6-credit budget (winner_seen = false in 15/15, 0 invalid actions, 0 arithmetic slips, 0 false PASS bookings).",
+    "Four of eight markets (cal-electric, cal-cleaning, cal-it, cal-av) hit a 12/12 frontier ceiling under 12 suppliers / 6 credits, while the other four (cal-catering 58.3%, cal-plumber 66.7%, cal-auto 66.7%, cal-moving 83.3%) discriminated cross-family search strategies and seed sensitivity. The full 400-task build will calibrate harder tiers to 15-20 suppliers / 5-6 credits and subtler PASS traps to prevent ceiling saturation.",
+    "An early human-buyer test drive (3 scenarios) achieved 3/3 compliant confirmed picks (1/3 optimal in 2 credits) but suffered mental-arithmetic entry errors without an in-form calculator and fatigue beyond 4 scenarios; the live study app (https://193countries.github.io/shop-local-study/) was upgraded to balanced 4-scenario sets with a built-in Quick Line-Item Calculator, autosave, and early export.",
+    "The 8-market pilot skewed heavily toward commercial B2B procurement (6/8 B2B, 2 consumer services, 0 everyday local retail). The full 400-task taxonomy is explicitly rebalanced so everyday local retail and neighborhood shopping is a dedicated 100-task vertical (50% consumer retail & household services / 50% small-business trades, operations & hospitality)."
+  ]
+}

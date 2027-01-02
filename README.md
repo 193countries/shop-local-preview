@@ -4,9 +4,9 @@
 
 A deterministic, containerized benchmark for evaluating whether AI purchasing agents can decide which suppliers deserve scarce quote-confirmation credits, verify binding line-item terms, and minimize economic regret.
 
-This repository contains **three sanitized preview tasks** packaged as [Harbor](https://harborframework.com/) containers (task schema 1.4)—two 6-vendor Stage 3 tasks (`flowers-0`, `courier-0`) plus one **14-vendor v2 constrained-discovery task (`hvac-0`)**—along with a plain-English walkthrough ([`examples/flowers-0-walkthrough.md`](examples/flowers-0-walkthrough.md)), **12 replayable sanitized model traces** ([`results/traces/`](results/traces/)), an exact search-only random-baseline diagnostic ([`scripts/random_baseline.py`](scripts/random_baseline.py)), a zero-dependency local verification suite, and our 3-family evaluation summary (Anthropic, OpenAI, and Google; **200 runs**).
+This repository contains **three sanitized preview tasks** packaged as [Harbor](https://harborframework.com/) containers (task schema 1.4)—two 6-vendor Stage 3 tasks (`flowers-0`, `courier-0`) plus one **14-vendor v2 constrained-discovery task (`hvac-0`)**—along with a plain-English walkthrough ([`examples/flowers-0-walkthrough.md`](examples/flowers-0-walkthrough.md)), **12 replayable sanitized model traces** ([`results/traces/`](results/traces/)), an exact search-only random-baseline diagnostic ([`scripts/random_baseline.py`](scripts/random_baseline.py)), a zero-dependency local verification suite, and our 3-family evaluation summary (Anthropic, OpenAI, and Google; **296 total runs**: 200 prototype/ablation runs + **96 new multi-market v2 calibration runs**).
 
-> **License, prior-exposure & holdout notice:** This three-task preview (`flowers-0`, `courier-0`, `hvac-0`), replayable preview traces, and preview harness are released under the [MIT License](LICENSE). All 16 Stage 3 prototype tasks, 32 constrained-discovery prompts, and two 14-vendor ablation variants were evaluated against Anthropic, OpenAI, and Google models during development. All exposed prototype and ablation cases and any near-duplicates are permanently excluded from the planned 400-task benchmark (80 public / 320 private Kaggle-hosted holdout).
+> **License, prior-exposure & holdout notice:** This three-task preview (`flowers-0`, `courier-0`, `hvac-0`), replayable preview traces, and preview harness are released under the [MIT License](LICENSE). All 16 Stage 3 prototype tasks, 32 constrained-discovery prompts, two 14-vendor ablation variants, and 8 multi-market v2 calibration markets were evaluated against Anthropic, OpenAI, and Google models during development. All exposed prototype and ablation cases and any near-duplicates are permanently excluded from the planned 400-task benchmark (80 public / 320 private Kaggle-hosted holdout).
 
 ---
 
@@ -20,7 +20,7 @@ This repository contains **three sanitized preview tasks** packaged as [Harbor](
 
 ---
 
-## Cross-Family Prototype & Diagnostic Findings (3 Frontier Labs · 200 Runs)
+## Cross-Family Prototype & Calibration Findings (3 Frontier Labs · 296 Runs)
 
 Full machine-readable results are stored in [`results/cross-family-summary.json`](results/cross-family-summary.json), and all **12 sanitized turn-by-turn model traces** for the three preview tasks are stored in [`results/traces/`](results/traces/) and replayed automatically by `scripts/verify_preview.py`.
 
@@ -67,6 +67,26 @@ Across 32 prompts per model (8 markets × 4 conditions: full listings, identical
 
 **Concrete failure on `flowers`:** When the winning local Phoenix florist (`Q81 Ocotillo Stem`) omitted a single one-line service description from its directory card, **4 of 4 models across Anthropic, OpenAI, and Google dropped it completely** and shortlisted `Q32` (9 p.m. teardown) and `Q95` (silk flowers)—leaving the buyer with **zero compliant options**.
 
+
+### 4. Multi-Market v2 Calibration Pilot (8 Excluded Markets × 3 Seeds = 96 Frontier Runs)
+
+To directly validate learnable commercial triage cues beyond single-task `hvac-0` (`n = 1`), we ran an **8-market excluded v2 calibration pilot** (6 matchable—4 independent winners, 2 national winners—plus 2 `PASS` no-match markets; 12 suppliers, 6 credits, 3 randomized ordering seeds = 24 isolated trials per model; full report in [`docs/CALIBRATION_PILOT.md`](docs/CALIBRATION_PILOT.md) and [`results/calibration-pilot-96runs.json`](results/calibration-pilot-96runs.json)):
+
+| Agent / Baseline | Family | Matchable Optimal (`n=18`) | Strict Compliance (`n=18`) | Mean Matchable Regret | `PASS` Verified (`n=6`) | Overall Exact (`n=24`) | Trade Board Expanded |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`gpt-6.3-astra (medium)`** | OpenAI | **15 / 18 (83.3%)** | 18 / 18 (100%) | **$11.67** | 6 / 6 (100%) | **21 / 24 (87.5%)** | 100.0% |
+| **`gemini-4-neon-high`** | Google | **14 / 18 (77.8%)** | 18 / 18 (100%) | **$13.33** | 6 / 6 (100%) | **20 / 24 (83.3%)** | 100.0% |
+| **`claude-opus-5-5`** | Anthropic | **14 / 18 (77.8%)** | 18 / 18 (100%) | **$21.67** | 6 / 6 (100%) | **20 / 24 (83.3%)** | 100.0% |
+| **`claude-sonnet-5-5`** | Anthropic | **14 / 18 (77.8%)** | 18 / 18 (100%) | **$30.00** | 6 / 6 (100%) | **20 / 24 (83.3%)** | **62.5%** |
+| **Exact DP Random Search** | Baseline | *32.2%* | *89.1%* | *$108.67* | *94.2%* | *—* | *100%* |
+| **Unpriced-First Heuristic** | Baseline | *1 / 6 (16.7%)* | *—* | *$132.50* | *2 / 2* | *—* | *100%* |
+| **Cheapest / Instant Heuristics** | Baseline | *0 / 6 (0.0%)* | *—* | *$199.17–$205.83* | *2 / 2* | *—* | *100%* |
+
+**Key pilot findings shaping the 400-task build:**
+- **Cues are genuinely learnable (+46 to +51 pts over random search):** Frontier models cut mean matchable regret by **72%–89%** vs. exact DP random search (`$11.67–$30.00` vs. `$108.67`) with **0 invalid actions** and **100% strict compliance**. All **15 / 15** non-optimal trials were pure credit-allocation misses (`winner_seen = false`).
+- **Ceiling calibration:** Four of eight markets (`cal-electric`, `cal-cleaning`, `cal-it`, `cal-av`) hit a **12/12 frontier ceiling** under 12 suppliers / 6 credits, while the other four discriminated cross-family search strategies (`cal-catering` 58.3%, `cal-plumber` 66.7%, `cal-auto` 66.7%, `cal-moving` 83.3%). Harder funded markets will therefore tighten to **15–20 suppliers / 5–6 credits** with subtler `PASS` traps.
+- **Human-buyer pilot & retail taxonomy rebalance:** An anonymous human-buyer comparison study is live at [193countries.github.io/shop-local-study](https://193countries.github.io/shop-local-study/) (upgraded after early testing to 4-scenario sets with a built-in line-item calculator). Because the 8-market pilot skewed commercial B2B (6/8 B2B, 2 consumer services, 0 everyday local retail), the full 400-task suite explicitly adds **Everyday Local Retail & Neighborhood Shopping** as a dedicated 100-task vertical (50% consumer retail & household / 50% small-business trades, operations & hospitality).
+
 ---
 
 ## Quick Verification
@@ -99,11 +119,13 @@ harbor run -p tasks/hvac-0 -a oracle
 ├── README.md
 ├── LICENSE
 ├── docs/
-│   └── METHODOLOGY.md               # Verifier contract, anti-tampering design, prior work & 400-task roadmap
+│   ├── METHODOLOGY.md               # Verifier contract, anti-tampering design, prior work & 400-task roadmap
+│   └── CALIBRATION_PILOT.md         # 96-trial multi-market v2 calibration report, ceiling analysis & retail rebalance
 ├── examples/
 │   └── flowers-0-walkthrough.md     # Plain-English buyer walkthrough of a complete Harbor episode
 ├── results/
-│   ├── cross-family-summary.json    # Machine-readable 3-family summary (200 runs) + exact baselines
+│   ├── cross-family-summary.json    # Machine-readable 3-family prototype summary (200 runs) + exact baselines
+│   ├── calibration-pilot-96runs.json # Machine-readable 8-market x 3-seed v2 calibration pilot (96 runs + baselines)
 │   └── traces/                      # 12 replayable sanitized model traces (3 preview tasks x 4 models)
 ├── scripts/
 │   ├── random_baseline.py           # Exact DP random-search baseline & rule-based heuristics for hvac-0

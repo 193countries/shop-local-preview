@@ -285,6 +285,20 @@ def main() -> int:
         f"(exact hvac-0 random baseline: {rb['optimal_rate']:.2%} optimal, "
         f"${rb['conditional_regret_usd']:.2f} conditional / ${rb['all_trial_regret_usd']:.2f} all-trial regret)."
     )
+
+    # Validate excluded 96-run calibration pilot artifact
+    cal = json.loads((ROOT / "results" / "calibration-pilot-96runs.json").read_text())
+    assert cal["geometry"]["total_frontier_trials"] == 96
+    assert len(cal["models"]) == 4
+    total_trials = sum(m["trials"] for m in cal["models"].values())
+    total_exact = sum(m["overall_exact"] for m in cal["models"].values())
+    assert total_trials == 96 and total_exact == 81
+    assert len(cal["non_optimal_trials"]) == 15
+    assert all(f["winner_seen"] is False and f["compliant_confirmed"] is True for f in cal["non_optimal_trials"])
+    print(
+        f"[PASS] results/calibration-pilot-96runs.json reconciled "
+        f"(96 frontier trials across 4 models: {total_exact}/96 exact [84.4%], 100% strict compliance, 15/15 search misses)."
+    )
     return 0
 
 
